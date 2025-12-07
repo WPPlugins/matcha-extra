@@ -1,0 +1,165 @@
+/* Pawfect Companion Customizer Styles */
+
+.repeater-wrapper {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.repeater-items {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.repeater-item {
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+}
+
+.repeater-item:last-child {
+    border-bottom: none;
+}
+
+.repeater-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: #f0f0f0;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.repeater-item-title {
+    font-weight: 600;
+    color: #333;
+}
+
+.repeater-item-toggle,
+.repeater-item-remove {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.repeater-item-toggle:hover {
+    background: #e0e0e0;
+}
+
+.repeater-item-remove:hover {
+    background: #d32f2f;
+    color: white;
+}
+
+.repeater-item-content {
+    padding: 15px;
+    display: none;
+}
+
+.repeater-item.active .repeater-item-content {
+    display: block;
+}
+
+.repeater-field {
+    margin-bottom: 15px;
+}
+
+.repeater-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.repeater-field input,
+.repeater-field textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.repeater-field textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.upload-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.upload-field .image-preview {
+    max-width: 150px;
+}
+
+.upload-field .image-preview img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.upload-button,
+.remove-image {
+    background: #0073aa;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    align-self: flex-start;
+}
+
+.upload-button:hover {
+    background: #005a87;
+}
+
+.remove-image {
+    background: #d32f2f;
+}
+
+.remove-image:hover {
+    background: #b71c1c;
+}
+
+.repeater-add-item {
+    width: 100%;
+    padding: 12px;
+    background: #0073aa;
+    color: white;
+    border: none;
+    border-radius: 0 0 4px 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.repeater-add-item:hover {
+    background: #005a87;
+}
+
+/* Responsive adjustments */
+@media (max-width: 782px) {
+    .repeater-item-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .repeater-item-title {
+        width: 100%;
+    }
+    
+    .repeater-item-toggle,
+    .repeater-item-remove {
+        align-self: flex-end;
+    }
+}
