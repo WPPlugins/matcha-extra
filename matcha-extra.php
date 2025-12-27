@@ -3,10 +3,10 @@
  * Plugin Name:          Matcha Extra
  * Plugin URI:           https://wpmatcha.com/matcha-extra
  * Description:          Matcha Extra plugin provides enhanced functionality and extra settings for WordPress themes.
- * Version:              1.0.1
+ * Version:              1.0.2
  * Author:               WP Matcha
  * Author URI:           https://wpmatcha.com/
- * Tested up to:         6.8
+ * Tested up to:         6.9
  * Requires:             5.0 or higher
  * License:              GPL v2 or later
  * License URI:          http://www.gnu.org/licenses/gpl-2.0.html
@@ -34,7 +34,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('MATCHA_EXTRA_VERSION', '1.0.1');
+define('MATCHA_EXTRA_VERSION', '1.0.2');
 define('MATCHA_EXTRA_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('MATCHA_EXTRA_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('MATCHA_EXTRA_PLUGIN_FILE', __FILE__);

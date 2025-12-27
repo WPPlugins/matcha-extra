@@ -23,6 +23,10 @@ require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/customizer/matcha-extra-customize
 // Wishlist Shortcode - Moved from theme to plugin (WordPress best practice)
 require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/wishlist-shortcode.php';
 
+// Wishlist Database Functions - Database operations moved from theme to plugin
+// per WordPress.org theme review requirements
+require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/wishlist-functions.php';
+
 // Frontpage Sections.
 if (!function_exists('matcha_extra_frontpage_sections')) :
     function matcha_extra_frontpage_sections() {
