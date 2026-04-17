@@ -26,7 +26,7 @@ if ('Pawfect' == $activate_theme || 'pawfect' == $activate_theme_data->get('Temp
                     'text' => 'Discover premium pet products and services designed to keep your furry friends happy and healthy.',
                     'button_text' => 'Shop Now',
                     'link' => '#',
-                    'image_url' => MATCHA_EXTRA_PLUGIN_URL . 'inc/pawfect/img/slider/slide1.jpg',
+                    'image_url' => MATCHA_EXTRA_PLUGIN_URL . 'inc/pawfect/img/slider/slide1.webp',
                     'open_new_tab' => 'no'
                 ],
                 [
@@ -35,7 +35,7 @@ if ('Pawfect' == $activate_theme || 'pawfect' == $activate_theme_data->get('Temp
                     'text' => 'From nutritious food to comfortable accessories, we provide everything your pet deserves.',
                     'button_text' => 'Learn More',
                     'link' => '#',
-                    'image_url' => MATCHA_EXTRA_PLUGIN_URL . 'inc/pawfect/img/slider/slide2.jpg',
+                    'image_url' => MATCHA_EXTRA_PLUGIN_URL . 'inc/pawfect/img/slider/slide2.webp',
                     'open_new_tab' => 'no'
                 ]
             ]);

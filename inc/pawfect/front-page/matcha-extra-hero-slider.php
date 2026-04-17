@@ -75,7 +75,7 @@ if ($pawfect_hero_slider_enabled == true) :
                     // Default slides if no content is set
                     ?>
                     <div class="swiper-slide pawfect-relative pawfect-flex pawfect-items-center pawfect-justify-center pawfect-min-h-screen pawfect-bg-cover pawfect-bg-center" 
-                         style="background-image: url('<?php echo esc_url(MATCHA_EXTRA_PLUGIN_URL); ?>inc/pawfect/img/slider/slide1.jpg');">
+                         style="background-image: url('<?php echo esc_url(MATCHA_EXTRA_PLUGIN_URL); ?>inc/pawfect/img/slider/slide1.webp');">
                         <div class="pawfect-absolute pawfect-inset-0 pawfect-bg-black pawfect-bg-opacity-40"></div>
                         <div class="pawfect-container pawfect-mx-auto pawfect-px-4 pawfect-relative pawfect-z-10">
                             <div class="pawfect-text-center pawfect-text-white">
@@ -96,7 +96,7 @@ if ($pawfect_hero_slider_enabled == true) :
                     </div>
 
                     <div class="swiper-slide pawfect-relative pawfect-flex pawfect-items-center pawfect-justify-center pawfect-min-h-screen pawfect-bg-cover pawfect-bg-center" 
-                         style="background-image: url('<?php echo esc_url(MATCHA_EXTRA_PLUGIN_URL); ?>inc/pawfect/img/slider/slide2.jpg');">
+                         style="background-image: url('<?php echo esc_url(MATCHA_EXTRA_PLUGIN_URL); ?>inc/pawfect/img/slider/slide2.webp');">
                         <div class="pawfect-absolute pawfect-inset-0 pawfect-bg-black pawfect-bg-opacity-40"></div>
                         <div class="pawfect-container pawfect-mx-auto pawfect-px-4 pawfect-relative pawfect-z-10">
                             <div class="pawfect-text-center pawfect-text-white">
