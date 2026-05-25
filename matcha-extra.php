@@ -2,11 +2,11 @@
 /**
  * Plugin Name:          Matcha Extra
  * Plugin URI:           https://wpmatcha.com/matcha-extra
- * Description:          Matcha Extra plugin provides enhanced functionality and extra settings for WordPress themes.
- * Version:              1.0.4
+ * Description:          Companion plugin for WPMatcha themes. Adds extra widgets and enhanced functionality.
+ * Version:              1.0.5
  * Author:               WP Matcha
  * Author URI:           https://wpmatcha.com/
- * Tested up to:         6.9
+ * Tested up to:         7.0
  * Requires:             5.0 or higher
  * License:              GPL v2 or later
  * License URI:          http://www.gnu.org/licenses/gpl-2.0.html
@@ -34,21 +34,26 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('MATCHA_EXTRA_VERSION', '1.0.4');
+define('MATCHA_EXTRA_VERSION', '1.2.0');
 define('MATCHA_EXTRA_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('MATCHA_EXTRA_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('MATCHA_EXTRA_PLUGIN_FILE', __FILE__);
 
 if (!function_exists('matcha_extra_init')) {
     function matcha_extra_init() {
-        $activate_theme_data = wp_get_theme(); // getting current theme data.
-        $activate_theme = $activate_theme_data->name;
+        $theme      = wp_get_theme();
+        $template   = strtolower( $theme->get_template() );
+        $stylesheet = strtolower( $theme->get_stylesheet() );
 
-        if ('Pawfect' == $activate_theme || 'pawfect' == $activate_theme_data->get('Template')) {
+        if ( 'pawfect' === $template || 'pawfect' === $stylesheet ) {
             require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/pawfect.php';
         }
+
+        if ( 'navid' === $template || 'navid' === $stylesheet ) {
+            require MATCHA_EXTRA_PLUGIN_DIR . 'inc/navid/navid.php';
+        }
     }
-    add_action('init', 'matcha_extra_init');
+    add_action( 'after_setup_theme', 'matcha_extra_init' );
 }
 
 // on plugin activation.
