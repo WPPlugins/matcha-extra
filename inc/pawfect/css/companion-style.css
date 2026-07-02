@@ -62,15 +62,7 @@
 /* Hover Effects */
 .pawfect-bg-primary:hover,
 .hover\:pawfect-bg-opacity-90:hover { background-color: var(--primary-color-hover, #e55a2b); }
-.hover\:pawfect-transform:hover { transform: translateY(-2px); }
 .hover\:pawfect-scale-105:hover { transform: scale(1.05); }
-
-/* Responsive Design */
-@media (min-width: 768px) {
-    .md\:pawfect-text-6xl { font-size: 3.75rem; }
-    .md\:pawfect-text-5xl { font-size: 3rem; }
-    .md\:pawfect-text-xl { font-size: 1.25rem; }
-}
 
 /* Hero Slider Specific Styles */
 .pawfect-hero-slider {
@@ -166,9 +158,11 @@
 
 /* Button Styles */
 .pawfect-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     padding: 12px 30px;
-    border-radius: 50px;
     font-weight: 600;
     text-decoration: none;
     transition: all 0.3s ease;
@@ -185,8 +179,8 @@
 
 .pawfect-btn-primary:hover {
     background-color: var(--primary-color-hover, #e55a2b);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .pawfect-btn-white {
@@ -196,8 +190,8 @@
 
 .pawfect-btn-white:hover {
     background-color: #f8f9fa;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 /* Responsive Adjustments */

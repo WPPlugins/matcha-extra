@@ -21,6 +21,9 @@ require MATCHA_EXTRA_PLUGIN_DIR . 'inc/navid/widgets/class-navid-trending-now-wi
 require MATCHA_EXTRA_PLUGIN_DIR . 'inc/navid/class-navid-demo-importer.php';
 Navid_Demo_Importer::init();
 
+// Load extra Customizer settings (Ad Banners, etc.)
+require MATCHA_EXTRA_PLUGIN_DIR . 'inc/navid/class-navid-customizer.php';
+
 /**
  * Register Navid companion widgets.
  */

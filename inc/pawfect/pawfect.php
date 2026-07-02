@@ -27,6 +27,10 @@ require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/wishlist-shortcode.php';
 // per WordPress.org theme review requirements
 require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/wishlist-functions.php';
 
+// Pawfect Demo Importer
+require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/class-pawfect-demo-importer.php';
+Pawfect_Demo_Importer::init();
+
 // Frontpage Sections.
 if (!function_exists('matcha_extra_frontpage_sections')) :
     function matcha_extra_frontpage_sections() {

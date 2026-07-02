@@ -4,7 +4,7 @@ Tags: companion, theme, custom post types, shortcodes, widgets
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPL v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,10 @@ Go to Testimonials → Add New in your WordPress admin. Add the testimonial cont
 8. Shortcodes reference page
 
 == Changelog ==
+
+= 1.0.6 =
+* Feature: Ad Banners and Advanced Theme Settings transferred from the Navid theme.
+* Tweak: Theme integration updates and layout fixes.
 
 = 1.0.4 =
 * Version bumped and minor improvements.
