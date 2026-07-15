@@ -238,5 +238,10 @@ class Pawfect_Demo_Importer {
                 update_option( 'woocommerce_myaccount_page_id', $myaccount_page->ID );
             }
         }
+        
+        // Clear caches so dynamic CSS and theme mods regenerate with the newly imported settings.
+        delete_transient( 'pawfect_customizer_cache' );
+        wp_cache_delete( 'pawfect_dynamic_css', 'pawfect' );
+        wp_cache_delete( 'theme_mods_' . get_option( 'stylesheet' ), 'options' );
     }
 }

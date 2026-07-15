@@ -73,8 +73,8 @@ if (!function_exists('matcha_extra_integrate_sections')) {
 // Enqueue companion assets
 if (!function_exists('matcha_extra_enqueue_assets')) {
     function matcha_extra_enqueue_assets() {
-        // Only enqueue on front-page
-        if (is_front_page()) {
+        // Enqueue on front-page and singular posts/pages
+        if (is_front_page() || is_singular()) {
             // Note: Swiper CSS/JS should be handled by the theme
             // The theme should enqueue Swiper if it's needed for the slider functionality
 
