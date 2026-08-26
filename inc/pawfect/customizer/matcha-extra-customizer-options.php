@@ -109,9 +109,9 @@ function matcha_extra_frontpage_sections_settings($wp_customize) {
     ));
 
     $wp_customize->add_section('frontpage_layout', array(
-        'title' => esc_html__('Front Page layout', 'matcha-extra'),
+        'title' => esc_html__('🔀 Front Page Layout', 'matcha-extra'),
         'panel' => 'pawfect_frontpage_settings',
-        'priority' => 106,
+        'priority' => 1,
     ));
 
     // Plugin only adds the frontpage sections back to theme

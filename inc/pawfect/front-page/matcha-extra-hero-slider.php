@@ -1,162 +1,213 @@
 <?php
-/**
- * Hero Slider Section
- *
- * @package Matcha_Extra
- * @since 1.0.0
- */
 
 // Exit if accessed directly.
-if (!defined('ABSPATH')) {
+if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
+/**
+ * Template Part: Enhanced Hero Slider Section
+ *
+ * Features:
+ * - Responsive design with optimized layouts
+ * - Advanced animations and transitions
+ * - Better accessibility and performance
+ * - Modern visual effects
+ */
 
-$activate_theme_data = wp_get_theme(); // getting current theme data.
-$activate_theme = $activate_theme_data->name;
+// Get slider data and settings
+$pawfect_slider_data = get_theme_mod('pawfect_main_slider_content');
+$pawfect_slides = [];
 
-$pawfect_hero_slider_enabled = get_theme_mod('pawfect_hero_slider_enabled', true);
-if ($pawfect_hero_slider_enabled == true) :
+if (is_string($pawfect_slider_data) && !empty($pawfect_slider_data)) {
+    $decoded = json_decode($pawfect_slider_data);
+    if (is_array($decoded)) {
+        $pawfect_slides = $decoded;
+    }
+}
 
-    // Slider option settings
-    $pawfect_hero_slider_autoplay_disable = get_theme_mod('pawfect_hero_slider_autoplay_disable', true);
-    $pawfect_hero_slider_animation_speed = get_theme_mod('pawfect_hero_slider_animation_speed', 4000);
-    $pawfect_hero_slider_content = get_theme_mod('pawfect_hero_slider_content');
+// Slider settings
+$overlay_enabled = get_theme_mod('pawfect_main_slider_overlay_disable', true);
+$overlay_color = get_theme_mod('pawfect_main_slider_overlay_color', 'rgba(0,0,0,0.6)');
+$transition_effect = get_theme_mod('pawfect_main_slider_animation', true) ? 'fade' : 'slide';
 
-    ?>
-    <!-- Hero Slider Section -->
-    <section class="pawfect-hero-slider pawfect-relative pawfect-overflow-hidden">
-        <div id="pawfect-hero-slider" class="swiper-container">
-            <div class="swiper-wrapper">
+// Autoplay settings
+$autoplay_enabled = get_theme_mod('pawfect_main_slider_autoplay', true);
+$autoplay_delay = get_theme_mod('pawfect_main_slider_autoplay_delay', 5000);
+$pause_on_hover = get_theme_mod('pawfect_main_slider_pause_on_hover', true);
+$infinite_loop = get_theme_mod('pawfect_main_slider_infinite_loop', true);
+?>
+
+<!-- Slider Configuration Script -->
+<script>
+    window.pawfectHeroSliderOptions = {
+        autoplay: <?php echo $autoplay_enabled ? 'true' : 'false'; ?>,
+        autoplayDelay: <?php echo absint( $autoplay_delay ); ?>,
+        pauseOnHover: <?php echo $pause_on_hover ? 'true' : 'false'; ?>,
+        infiniteLoop: <?php echo $infinite_loop ? 'true' : 'false'; ?>,
+        speed: 1000,
+        effect: '<?php echo esc_js( $transition_effect ); ?>',
+        overlay: <?php echo $overlay_enabled ? 'true' : 'false'; ?>,
+        overlayColor: '<?php echo esc_js( $overlay_color ); ?>'
+    };
+</script>
+
+<?php if ( is_customize_preview() ) : ?>
+    <style>
+        .customize-partial-edit-shortcut-pawfect_main_slider_content {
+            z-index: 9999 !important;
+            left: 20% !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+        }
+    </style>
+<?php endif; ?>
+<?php 
+$color_scheme = get_theme_mod('pawfect_main_theme_slider_color_scheme', 'pf-color-scheme-1'); /* pawfect_theme_color_scheme_injected */ 
+?>
+<section class="<?php echo esc_attr($color_scheme); ?> pf-hero">
+    <div class="swiper pf-hero-swiper"
+        data-autoplay="<?php echo esc_attr( $autoplay_enabled ? 'true' : 'false' ); ?>"
+        data-autoplay-delay="<?php echo esc_attr( $autoplay_delay ); ?>"
+        data-pause-on-hover="<?php echo esc_attr( $pause_on_hover ? 'true' : 'false' ); ?>"
+        data-infinite-loop="<?php echo esc_attr( $infinite_loop ? 'true' : 'false' ); ?>"
+        data-effect="<?php echo esc_attr( $transition_effect ); ?>">
+        <div class="swiper-wrapper">
+            <?php if (!empty($pawfect_slides)): ?>
                 <?php
-                $slider_content = json_decode($pawfect_hero_slider_content);
-                if ($slider_content != '') {
-                    foreach ($slider_content as $slide_item) {
-                        $title = !empty($slide_item->title) ? $slide_item->title : '';
-                        $subtitle = !empty($slide_item->subtitle) ? $slide_item->subtitle : '';
-                        $text = !empty($slide_item->text) ? $slide_item->text : '';
-                        $button_text = !empty($slide_item->button_text) ? $slide_item->button_text : '';
-                        $link = !empty($slide_item->link) ? $slide_item->link : '#';
-                        $image_url = !empty($slide_item->image_url) ? $slide_item->image_url : '';
-                        $open_new_tab = !empty($slide_item->open_new_tab) ? $slide_item->open_new_tab : 'no';
-                        ?>
-                        <div class="swiper-slide pawfect-relative pawfect-flex pawfect-items-center pawfect-justify-center pawfect-min-h-screen pawfect-bg-cover pawfect-bg-center" 
-                             style="background-image: url('<?php echo esc_url($image_url); ?>');">
-                            <div class="pawfect-absolute pawfect-inset-0 pawfect-bg-black pawfect-bg-opacity-40"></div>
-                            <div class="pawfect-container pawfect-mx-auto pawfect-px-4 pawfect-relative pawfect-z-10">
-                                <div class="pawfect-text-center pawfect-text-white">
-                                    <?php if ($subtitle) : ?>
-                                        <p class="pawfect-text-lg pawfect-mb-4 pawfect-opacity-90"><?php echo esc_html($subtitle); ?></p>
-                                    <?php endif; ?>
-                                    <?php if ($title) : ?>
-                                        <h1 class="pawfect-text-4xl md:pawfect-text-6xl pawfect-font-bold pawfect-mb-6 pawfect-leading-tight">
-                                            <?php echo wp_kses_post($title); ?>
-                                        </h1>
-                                    <?php endif; ?>
-                                    <?php if ($text) : ?>
-                                        <p class="pawfect-text-xl pawfect-mb-8 pawfect-max-w-2xl pawfect-mx-auto pawfect-opacity-90">
-                                            <?php echo wp_kses_post($text); ?>
-                                        </p>
-                                    <?php endif; ?>
-                                    <?php if ($button_text) : ?>
-                                        <div class="pawfect-mt-8">
-                                            <a href="<?php echo esc_url($link); ?>" 
-                                               class="pawfect-inline-block pawfect-bg-primary pawfect-text-white pawfect-px-8 pawfect-py-4 pawfect-rounded-full pawfect-font-semibold pawfect-text-lg pawfect-transition-all pawfect-duration-300 hover:pawfect-bg-opacity-90 hover:pawfect-transform hover:pawfect-scale-105"
-                                               <?php echo ($open_new_tab == 'yes') ? 'target="_blank"' : ''; ?>>
-                                                <?php echo esc_html($button_text); ?>
-                                            </a>
+                // Limit to 2 slides in free version
+                $limited_slides = array_slice($pawfect_slides, 0, 2);
+                foreach ($limited_slides as $index => $slide):
+                    $image = !empty($slide->image_url) ? esc_url($slide->image_url) : get_template_directory_uri() . '/assets/images/hero-up.webp';
+                    $title = !empty($slide->title) ? wp_kses_post($slide->title) : 'Tailored Luxury for Every Paw';
+                    $subtitle = !empty($slide->subtitle) ? wp_kses_post($slide->subtitle) : '';
+                    $description = !empty($slide->text) ? wp_kses_post($slide->text) : (!empty($slide->description) ? wp_kses_post($slide->description) : '');
+                    $button_text = !empty($slide->button_text) ? esc_html($slide->button_text) : 'Shop Now';
+                    $link = !empty($slide->link) ? esc_url($slide->link) : '#';
+                    if (!empty($slide->page)) {
+                        $page_link = get_permalink(absint($slide->page));
+                        if ($page_link) {
+                            $link = esc_url($page_link);
+                        }
+                    }
+                    $content_format = !empty($slide->content_format) ? $slide->content_format : 'center';
+                ?>
+                    <!-- Slide <?php echo absint( $index + 1 ); ?> -->
+                    <div class="swiper-slide pf-hero__slide"
+                        style="background-image: url('<?php echo esc_url( $image ); ?>')">
+                        <?php if ($overlay_enabled): ?>
+                            <div class="pf-hero__overlay"></div>
+                        <?php endif; ?>
+                        <div class="pf-hero__content-wrap"><div class="pawfect-container" style="width:100%;">
+                                <div class="pf-hero__content <?php echo $content_format === 'center' ? 'pf-hero__content--center' : ($content_format === 'right' ? 'pf-hero__content--right' : 'pf-hero__content--left'); ?>">
+                                    <?php if ($subtitle): ?>
+                                        <div class="pf-hero__subtitle-wrap pf-hero__animate pf-hero__animate--subtitle <?php echo $content_format === 'center' ? 'pf-hero__subtitle-wrap--center' : ''; ?>">
+                                            <div class="pf-hero__subtitle-line"></div>
+                                            <span><?php echo wp_kses_post( $subtitle ); ?></span>
+                                            <div class="pf-hero__subtitle-line"></div>
                                         </div>
                                     <?php endif; ?>
-                                </div>
-                            </div>
-                        </div>
-                        <?php
-                    }
-                } else {
-                    // Default slides if no content is set
-                    ?>
-                    <div class="swiper-slide pawfect-relative pawfect-flex pawfect-items-center pawfect-justify-center pawfect-min-h-screen pawfect-bg-cover pawfect-bg-center" 
-                         style="background-image: url('<?php echo esc_url(MATCHA_EXTRA_PLUGIN_URL); ?>inc/pawfect/img/slider/slide1.webp');">
-                        <div class="pawfect-absolute pawfect-inset-0 pawfect-bg-black pawfect-bg-opacity-40"></div>
-                        <div class="pawfect-container pawfect-mx-auto pawfect-px-4 pawfect-relative pawfect-z-10">
-                            <div class="pawfect-text-center pawfect-text-white">
-                                <p class="pawfect-text-lg pawfect-mb-4 pawfect-opacity-90"><?php esc_html_e('Everything Your Pet Needs', 'matcha-extra'); ?></p>
-                                <h1 class="pawfect-text-4xl md:pawfect-text-6xl pawfect-font-bold pawfect-mb-6 pawfect-leading-tight">
-                                    <?php esc_html_e('Welcome to Pawfect', 'matcha-extra'); ?>
-                                </h1>
-                                <p class="pawfect-text-xl pawfect-mb-8 pawfect-max-w-2xl pawfect-mx-auto pawfect-opacity-90">
-                                    <?php esc_html_e('Discover premium pet products and services designed to keep your furry friends happy and healthy.', 'matcha-extra'); ?>
-                                </p>
-                                <div class="pawfect-mt-8">
-                                    <a href="#" class="pawfect-inline-block pawfect-bg-primary pawfect-text-white pawfect-px-8 pawfect-py-4 pawfect-rounded-full pawfect-font-semibold pawfect-text-lg pawfect-transition-all pawfect-duration-300 hover:pawfect-bg-opacity-90 hover:pawfect-transform hover:pawfect-scale-105">
-                                        <?php esc_html_e('Shop Now', 'matcha-extra'); ?>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="swiper-slide pawfect-relative pawfect-flex pawfect-items-center pawfect-justify-center pawfect-min-h-screen pawfect-bg-cover pawfect-bg-center" 
-                         style="background-image: url('<?php echo esc_url(MATCHA_EXTRA_PLUGIN_URL); ?>inc/pawfect/img/slider/slide2.webp');">
-                        <div class="pawfect-absolute pawfect-inset-0 pawfect-bg-black pawfect-bg-opacity-40"></div>
-                        <div class="pawfect-container pawfect-mx-auto pawfect-px-4 pawfect-relative pawfect-z-10">
-                            <div class="pawfect-text-center pawfect-text-white">
-                                <p class="pawfect-text-lg pawfect-mb-4 pawfect-opacity-90"><?php esc_html_e('Quality You Can Trust', 'matcha-extra'); ?></p>
-                                <h1 class="pawfect-text-4xl md:pawfect-text-6xl pawfect-font-bold pawfect-mb-6 pawfect-leading-tight">
-                                    <?php esc_html_e('Premium Pet Care', 'matcha-extra'); ?>
-                                </h1>
-                                <p class="pawfect-text-xl pawfect-mb-8 pawfect-max-w-2xl pawfect-mx-auto pawfect-opacity-90">
-                                    <?php esc_html_e('From nutritious food to comfortable accessories, we provide everything your pet deserves.', 'matcha-extra'); ?>
-                                </p>
-                                <div class="pawfect-mt-8">
-                                    <a href="#" class="pawfect-inline-block pawfect-bg-primary pawfect-text-white pawfect-px-8 pawfect-py-4 pawfect-rounded-full pawfect-font-semibold pawfect-text-lg pawfect-transition-all pawfect-duration-300 hover:pawfect-bg-opacity-90 hover:pawfect-transform hover:pawfect-scale-105">
-                                        <?php esc_html_e('Learn More', 'matcha-extra'); ?>
-                                    </a>
+                                    <h1 class="pf-hero__title pf-hero__animate pf-hero__animate--title <?php echo $content_format === 'center' ? 'pf-hero__title--center' : 'pf-hero__title--default'; ?>">
+                                        <?php echo wp_kses_post( $title ); ?>
+                                    </h1>
+
+                                    <?php if ($description): ?>
+                                        <p class="pf-hero__desc pf-hero__animate pf-hero__animate--desc <?php echo $content_format === 'center' ? 'pf-hero__desc--center' : 'pf-hero__desc--default'; ?>">
+                                            <?php echo wp_kses_post( $description ); ?>
+                                        </p>
+                                    <?php endif; ?>
+
+                                    <div class="pf-hero__btn-wrap pf-hero__animate pf-hero__animate--btn">
+                                        <a href="<?php echo esc_url( $link ); ?>"
+                                            class="pawfect-btn pawfect-btn-primary"><span><?php echo esc_html( $button_text ); ?></span></a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <?php
-                }
-                ?>
-            </div>
-            
-            <!-- Navigation -->
-            <div class="swiper-button-next pawfect-text-white"></div>
-            <div class="swiper-button-prev pawfect-text-white"></div>
-            
-            <!-- Pagination -->
-            <div class="swiper-pagination"></div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <!-- Default Slide 1 -->
+                <div class="swiper-slide pf-hero__slide"
+                    style="background-image: url('<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/hero-up.webp')">
+                    <?php if ($overlay_enabled): ?>
+                        <div class="pf-hero__overlay"></div>
+                    <?php endif; ?>
+                    <div class="pf-hero__content-wrap"><div class="pawfect-container" style="width:100%;"><div class="pf-hero__content pf-hero__content--center">
+                            <div class="pf-hero__subtitle-wrap pf-hero__subtitle-wrap--center pf-hero__animate pf-hero__animate--subtitle">
+                                <div class="pf-hero__subtitle-line"></div>
+                                <span><?php echo esc_html__( 'Premium Pet Products', 'pawfect' ); ?></span>
+                                <div class="pf-hero__subtitle-line"></div>
+                            </div>
+
+                            <h1 class="pf-hero__title pf-hero__title--center pf-hero__animate pf-hero__animate--title">
+                                <?php echo esc_html__( 'Tailored Luxury for Every Paw', 'pawfect' ); ?>
+                            </h1>
+
+                            <p class="pf-hero__desc pf-hero__desc--center pf-hero__animate pf-hero__animate--desc">
+                                <?php echo esc_html__( 'Discover our collection of premium pet accessories designed with love and crafted for comfort', 'pawfect' ); ?>
+                            </p>
+
+                            <div class="pf-hero__btn-wrap pf-hero__animate pf-hero__animate--btn">
+                                <a href="#" class="pawfect-btn pawfect-btn-primary"><span><?php echo esc_html__( 'Shop Now', 'pawfect' ); ?></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Default Slide 2 -->
+                <div class="swiper-slide pf-hero__slide"
+                    style="background-image: url('<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/hero-up.webp')">
+                    <?php if ($overlay_enabled): ?>
+                        <div class="pf-hero__overlay"></div>
+                    <?php endif; ?>
+                    <div class="pf-hero__content-wrap"><div class="pawfect-container" style="width:100%;"><div class="pf-hero__content pf-hero__content--center">
+                            <div class="pf-hero__subtitle-wrap pf-hero__subtitle-wrap--center pf-hero__animate pf-hero__animate--subtitle">
+                                <div class="pf-hero__subtitle-line"></div>
+                                <span><?php echo esc_html__( 'Handcrafted Excellence', 'pawfect' ); ?></span>
+                                <div class="pf-hero__subtitle-line"></div>
+                            </div>
+
+                            <h1 class="pf-hero__title pf-hero__title--center pf-hero__animate pf-hero__animate--title">
+                                <?php echo esc_html__( 'Where Comfort Meets Craft', 'pawfect' ); ?>
+                            </h1>
+
+                            <p class="pf-hero__desc pf-hero__desc--center pf-hero__animate pf-hero__animate--desc">
+                                <?php echo esc_html__( 'Every piece is thoughtfully designed to bring joy to both pets and their loving families', 'pawfect' ); ?>
+                            </p>
+
+                            <div class="pf-hero__btn-wrap pf-hero__animate pf-hero__animate--btn">
+                                <a href="#" class="pawfect-btn pawfect-btn-primary"><span><?php echo esc_html__( 'Explore Now', 'pawfect' ); ?></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
         </div>
-    </section>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var heroSlider = new Swiper('#pawfect-hero-slider', {
-                loop: true,
-                <?php if ($pawfect_hero_slider_autoplay_disable) : ?>
-                autoplay: {
-                    delay: <?php echo esc_js($pawfect_hero_slider_animation_speed); ?>,
-                    disableOnInteraction: false,
-                },
-                <?php endif; ?>
-                speed: 800,
-                effect: 'fade',
-                fadeEffect: {
-                    crossFade: true
-                },
-                navigation: {
-                    nextEl: '.swiper-button-next',
-                    prevEl: '.swiper-button-prev',
-                },
-                pagination: {
-                    el: '.swiper-pagination',
-                    clickable: true,
-                },
-            });
-        });
-    </script>
-    <?php
-endif;
-?>
-<!-- /Hero Slider Section -->
-<div class="pawfect-clearfix"></div>
+        <!-- Navigation Arrows -->
+        <?php if (get_theme_mod('pawfect_main_slider_show_navigation', true)): ?>
+            <div class="swiper-button-prev pf-hero__nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#000000" viewBox="0 0 256 256">
+                    <path
+                        d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z">
+                    </path>
+                </svg>
+            </div>
+            <div class="swiper-button-next pf-hero__nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#000000" viewBox="0 0 256 256">
+                    <path
+                        d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z">
+                    </path>
+                </svg>
+            </div>
+        <?php endif; ?>
+
+        <!-- Pagination Dots -->
+        <?php if (get_theme_mod('pawfect_main_slider_show_pagination', true)): ?>
+            <div class="swiper-pagination pf-hero__pagination"></div>
+        <?php endif; ?>
+    </div>
+</section>
+
+<!--============= End Hero Section =================-->

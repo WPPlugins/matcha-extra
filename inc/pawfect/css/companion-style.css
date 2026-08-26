@@ -56,8 +56,8 @@
 .pawfect-clearfix::after { content: ""; display: table; clear: both; }
 
 /* Primary Color Variables */
-.pawfect-bg-primary { background-color: var(--primary-color, #ff6b35); }
-.pawfect-text-primary { color: var(--primary-color, #ff6b35); }
+.pawfect-bg-primary { background-color: var(--primary-color); }
+.pawfect-text-primary { color: var(--primary-color); }
 
 /* Hover Effects */
 .pawfect-bg-primary:hover,
@@ -109,12 +109,12 @@
 
 .pawfect-hero-slider .swiper-pagination-bullet-active {
     opacity: 1;
-    background: var(--primary-color, #ff6b35);
+    background: var(--primary-color);
 }
 
 /* CTA Section Specific Styles */
 .pawfect-cta-section {
-    background: linear-gradient(135deg, var(--primary-color, #ff6b35) 0%, var(--primary-color-dark, #e55a2b) 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-dark, #e55a2b) 100%);
     position: relative;
     overflow: hidden;
 }
@@ -173,7 +173,7 @@
 }
 
 .pawfect-btn-primary {
-    background-color: var(--primary-color, #ff6b35);
+    background-color: var(--primary-color);
     color: #fff;
 }
 
@@ -185,7 +185,7 @@
 
 .pawfect-btn-white {
     background-color: #fff;
-    color: var(--primary-color, #ff6b35);
+    color: var(--primary-color);
 }
 
 .pawfect-btn-white:hover {
@@ -229,3 +229,4 @@
         padding-right: 0.75rem;
     }
 }
+

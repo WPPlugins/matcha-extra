@@ -88,9 +88,25 @@ function matcha_get_wishlist_items($user_id = null) {
         $user_id
     ));
     
-    return array_map(function($item) {
-        return (int) $item->product_id;
-    }, $results);
+    $raw_ids = array();
+    if (is_array($results)) {
+        $raw_ids = array_map(function($item) {
+            return (int) $item->product_id;
+        }, $results);
+    }
+
+    if (!empty($raw_ids) && function_exists('wc_get_product')) {
+        $valid_ids = array();
+        foreach ($raw_ids as $pid) {
+            $prod = wc_get_product($pid);
+            if ($prod && 'publish' === $prod->get_status()) {
+                $valid_ids[] = (int) $pid;
+            }
+        }
+        return array_values(array_unique($valid_ids));
+    }
+
+    return $raw_ids;
 }
 
 /**
@@ -107,7 +123,13 @@ function matcha_add_to_wishlist($product_id, $user_id = null) {
         $user_id = get_current_user_id();
     }
     
-    if (!$user_id || !$product_id) {
+    $product_id = absint($product_id);
+    if (!$product_id) {
+        return false;
+    }
+    
+    if (!$user_id) {
+        // Guest users are handled by the theme's cookie-based wishlist
         return false;
     }
     
@@ -116,8 +138,13 @@ function matcha_add_to_wishlist($product_id, $user_id = null) {
     // Ensure table exists
     matcha_maybe_create_wishlist_table();
     
+    // If already in wishlist, return true (idempotent)
+    if (matcha_is_in_wishlist($product_id, $user_id)) {
+        return true;
+    }
+    
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-    $result = $wpdb->insert(
+    $result = $wpdb->replace(
         $table_name,
         array(
             'user_id' => absint($user_id),

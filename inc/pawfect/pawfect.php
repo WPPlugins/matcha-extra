@@ -38,23 +38,79 @@ if (!function_exists('matcha_extra_frontpage_sections')) :
         $activate_theme_data = wp_get_theme(); // getting current theme data.
         $activate_theme = $activate_theme_data->name;
 
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-hero-slider.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-press-mentions.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-feature-highlight.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-why-choose.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-portfolio.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-featured-collection.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-testimonial.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-mission.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-pet-shop.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-promo-timer.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-crafted.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-blog.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-promo-banner.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-instagram.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-cta.php';
-        require MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-woocommerce.php';
+        // Get enabled sections in order from the Layout Manager (if theme provides it)
+        if (class_exists('Helpers') && method_exists('Helpers', 'get_enabled_frontpage_sections')) {
+            $enabled_sections = Helpers::get_enabled_frontpage_sections();
+        } else {
+            // Fallback default order if theme helper doesn't exist
+            $enabled_sections = [
+                'hero_slider', 'press_mentions', 'feature_highlight', 'why_choose',
+                'portfolio', 'featured_collection', 'testimonial', 'mission',
+                'pet_shop', 'promo_timer', 'crafted', 'blog', 'promo_banner',
+                'instagram', 'detailed_services', 'woocommerce'
+            ];
+        }
+
+        // Define sections with their template paths inside the plugin
+        $sections_map = [
+            'hero_slider' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-hero-slider.php',
+            'press_mentions' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-press-mentions.php',
+            'feature_highlight' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-feature-highlight.php',
+            'why_choose' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-why-choose.php',
+            'portfolio' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-portfolio.php',
+            'featured_collection' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-featured-collection.php',
+            'testimonial' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-testimonial.php',
+            'mission' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-mission.php',
+            'pet_shop' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-pet-shop.php',
+            'promo_timer' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-promo-timer.php',
+            'crafted' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-crafted.php',
+            'blog' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-blog.php',
+            'promo_banner' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-promo-banner.php',
+            'instagram' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-instagram.php',
+            'detailed_services' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-detailed-services.php',
+            'woocommerce' => MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/front-page/matcha-extra-woocommerce.php',
+        ];
+
+        // Sections that have full-bleed hero slider or custom secondary backgrounds
+        $no_bg_sections = array('hero_slider', 'press_mentions');
+        $bg_counter = 0;
+
+        // Loop through enabled sections and require them
+        foreach ( $enabled_sections as $section_id ) {
+            if ( ! isset( $sections_map[ $section_id ] ) || !file_exists($sections_map[ $section_id ]) ) {
+                continue;
+            }
+
+            $is_no_bg = in_array( $section_id, $no_bg_sections );
+
+            // Compute background class for current visible index
+            if ( ! $is_no_bg ) {
+                $bg_class = ( $bg_counter % 2 == 0 ) ? 'pawfect-section-bg-even' : 'pawfect-section-bg-odd';
+                set_query_var( 'pawfect_section_bg', $bg_class );
+            } else {
+                set_query_var( 'pawfect_section_bg', '' ); // Reset for sections without alternating bg
+            }
+
+            // Buffer section execution to check if it actually outputs content
+            ob_start();
+            require $sections_map[ $section_id ];
+            $output = ob_get_clean();
+
+            if ( empty( trim( $output ) ) ) {
+                continue; // Skip counter increment if section produced no output!
+            }
+
+            if ( ! $is_no_bg ) {
+                $bg_counter++;
+            }
+
+            echo $output;
+        }
     }
+    // Hook into the theme's custom hook
+    add_action('pawfect_frontpage_sections', 'matcha_extra_frontpage_sections');
+    
+    // Also keep the old hook for backwards compatibility with older theme versions
     add_action('matcha_extra_frontpage', 'matcha_extra_frontpage_sections');
 endif;
 
@@ -103,3 +159,4 @@ if (!function_exists('matcha_extra_admin_notice')) {
     }
     add_action('admin_notices', 'matcha_extra_admin_notice');
 }
+
