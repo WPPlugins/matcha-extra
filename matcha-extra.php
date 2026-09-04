@@ -3,7 +3,7 @@
  * Plugin Name:          Matcha Extra
  * Plugin URI:           https://wpmatcha.com/matcha-extra
  * Description:          Companion plugin for WPMatcha themes. Adds extra widgets and enhanced functionality.
- * Version:              1.0.8
+ * Version:              1.0.9
  * Author:               WP Matcha
  * Author URI:           https://wpmatcha.com/
  * Tested up to:         7.0
@@ -34,7 +34,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('MATCHA_EXTRA_VERSION', '1.0.8');
+define('MATCHA_EXTRA_VERSION', '1.0.9');
 define('MATCHA_EXTRA_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('MATCHA_EXTRA_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('MATCHA_EXTRA_PLUGIN_FILE', __FILE__);
@@ -51,6 +51,10 @@ if (!function_exists('matcha_extra_init')) {
 
         if ( 'navid' === $template || 'navid' === $stylesheet ) {
             require MATCHA_EXTRA_PLUGIN_DIR . 'inc/navid/navid.php';
+        }
+
+        if ( 'newsum' === $template || 'newsum' === $stylesheet ) {
+            require MATCHA_EXTRA_PLUGIN_DIR . 'inc/newsum/newsum.php';
         }
     }
     add_action( 'after_setup_theme', 'matcha_extra_init' );
