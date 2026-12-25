@@ -27,6 +27,7 @@ if ('Pawfect' == $activate_theme || 'pawfect' == $activate_theme_data->get('Temp
                     'button_text' => 'Shop Now',
                     'link' => '#',
                     'image_url' => MATCHA_EXTRA_PLUGIN_URL . 'inc/pawfect/img/slider/slide1.webp',
+                    'image_url' => get_template_directory_uri() . '/assets/images/hero-up.webp',
                     'open_new_tab' => 'no'
                 ],
                 [
@@ -36,6 +37,7 @@ if ('Pawfect' == $activate_theme || 'pawfect' == $activate_theme_data->get('Temp
                     'button_text' => 'Learn More',
                     'link' => '#',
                     'image_url' => MATCHA_EXTRA_PLUGIN_URL . 'inc/pawfect/img/slider/slide2.webp',
+                    'image_url' => get_template_directory_uri() . '/assets/images/hero.webp',
                     'open_new_tab' => 'no'
                 ]
             ]);

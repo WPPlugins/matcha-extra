@@ -42,8 +42,9 @@ switch ((int) $column_layout) {
         break;
 }
 
-// Item count limit (Free version: max 4)
-$limit = 4;
+// Item count limit (Free/unlicensed version: max 4, Pro: unlimited)
+$is_pro = apply_filters( 'pawfect_is_pro_active', false );
+$limit = $is_pro ? 999 : 4;
 
 // Repeater data
 $raw = get_theme_mod('pawfect_portfolio_content');
@@ -52,7 +53,7 @@ $categories = [];
 if (!empty($raw)) {
     $decoded = json_decode($raw);
     if (is_array($decoded)) {
-        $categories = array_slice($decoded, 0, $limit);
+        $categories = $is_pro ? $decoded : array_slice($decoded, 0, $limit);
     }
 }
 ?>
@@ -115,9 +116,7 @@ if (!empty($raw)) {
                     
                     // Use default image if URL is empty or doesn't have valid image extension
                     if (empty($image) || !$has_valid_extension) {
-                        if (isset($default_images[$index])) {
-                            $image = $default_images[$index];
-                        }
+                        $image = $default_images[$index % count($default_images)];
                     }
                     
                     $link = $item->link ?? '#';

@@ -112,6 +112,175 @@
     background: var(--primary-color);
 }
 
+/* --- Hero Scroll Down Indicator --- */
+.pf-hero__scroll-down,
+.pawfect-hero__scroll-down {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0.95;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75));
+}
+
+.pf-hero__scroll-down:hover,
+.pawfect-hero__scroll-down:hover {
+    opacity: 1;
+    color: #ffffff;
+    transform: translateX(-50%) translateY(3px);
+}
+
+.pf-hero__scroll-down-text {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: inherit;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.pf-hero__scroll-down--chevron .pf-hero__scroll-down-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    animation: pf-scroll-bounce 2.2s infinite ease-in-out;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-hero__scroll-down--chevron:hover .pf-hero__scroll-down-icon {
+    background: var(--primary-color, #F4A259);
+    border-color: var(--primary-color, #F4A259);
+    color: #ffffff;
+    transform: translateY(2px) scale(1.08);
+    box-shadow: 0 6px 20px rgba(244, 162, 89, 0.5);
+}
+
+.pf-hero__scroll-down--chevron .pf-hero__scroll-down-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    transition: transform 0.2s ease;
+}
+
+.pf-hero__scroll-down--circle .pf-hero__scroll-down-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    animation: pf-scroll-bounce 2.2s infinite ease-in-out;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-hero__scroll-down--circle:hover .pf-hero__scroll-down-icon {
+    background: var(--primary-color, #F4A259);
+    border-color: var(--primary-color, #F4A259);
+    color: #ffffff;
+    transform: translateY(2px) scale(1.08);
+    box-shadow: 0 8px 25px rgba(244, 162, 89, 0.5);
+}
+
+.pf-hero__scroll-down--circle .pf-hero__scroll-down-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.pf-hero__scroll-down-mouse {
+    width: 26px;
+    height: 40px;
+    border: 2px solid #ffffff;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), inset 0 0 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-hero__scroll-down--mouse:hover .pf-hero__scroll-down-mouse {
+    border-color: var(--primary-color, #F4A259);
+    background: rgba(244, 162, 89, 0.3);
+}
+
+.pf-hero__scroll-down-wheel {
+    width: 3px;
+    height: 7px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    animation: pf-mouse-wheel 1.8s infinite ease-in-out;
+}
+
+.pf-hero--has-scroll-down .pawfect-hero-swiper .swiper-pagination,
+.pf-hero--has-scroll-down .pf-hero-swiper .swiper-pagination,
+.pf-hero--has-scroll-down .pf-hero__pagination {
+    bottom: 5.25rem !important;
+}
+
+@media (max-width: 768px) {
+    .pf-hero__scroll-down,
+    .pawfect-hero__scroll-down {
+        bottom: 1.25rem;
+    }
+    .pf-hero--has-scroll-down .pawfect-hero-swiper .swiper-pagination,
+    .pf-hero--has-scroll-down .pf-hero-swiper .swiper-pagination,
+    .pf-hero--has-scroll-down .pf-hero__pagination {
+        bottom: 4.25rem !important;
+    }
+}
+
+@keyframes pf-scroll-bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(7px);
+    }
+    60% {
+        transform: translateY(3px);
+    }
+}
+
+@keyframes pf-mouse-wheel {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
 /* CTA Section Specific Styles */
 .pawfect-cta-section {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-dark, #e55a2b) 100%);

@@ -19,11 +19,13 @@ class Pawfect_Demo_Importer {
      * Initialize hooks.
      */
     public static function init() {
-        // Register free demo at default priority (10).
+        // Register free demo at default priority (10) for both modern and legacy hooks.
         add_filter( 'pt-ocdi/import_files', array( __CLASS__, 'register_free_demos' ), 10 );
+        add_filter( 'ocdi/import_files', array( __CLASS__, 'register_free_demos' ), 10 );
 
         // After-import setup (menu assignment, homepage, etc.).
         add_action( 'pt-ocdi/after_import', array( __CLASS__, 'after_import_setup' ) );
+        add_action( 'ocdi/after_import', array( __CLASS__, 'after_import_setup' ) );
 
         // Disable OCDI branding.
         add_filter( 'pt-ocdi/disable_pt_branding', '__return_true' );
@@ -126,10 +128,13 @@ class Pawfect_Demo_Importer {
         $base_dir = MATCHA_EXTRA_PLUGIN_DIR . 'inc/pawfect/demos/';
         $base_url = MATCHA_EXTRA_PLUGIN_URL . 'inc/pawfect/demos/';
 
+        $is_pro = apply_filters( 'pawfect_is_pro_active', false );
+        $default_demo_name = $is_pro ? __( 'Pawfect Default (Full)', 'matcha-extra' ) : __( 'Pawfect Default (Light)', 'matcha-extra' );
+
         $demo_list = array(
             0 => array(
                 'slug'        => 'pawfect-default',
-                'name'        => __( 'Pawfect Default', 'matcha-extra' ),
+                'name'        => $default_demo_name,
                 'categories'  => array( 'Pet Shop', 'eCommerce' ),
                 'notice'      => __( 'After you import this demo, please wait a few moments while the images are downloaded. We recommend running this on a fresh WordPress install.', 'matcha-extra' ),
                 'preview_url' => 'https://pawfect.wpmatcha.com/',
@@ -177,9 +182,21 @@ class Pawfect_Demo_Importer {
      */
     public static function after_import_setup( $selected_import ) {
         // 1. Assign Primary Menu.
-        $primary_menu = get_term_by( 'name', 'Main Menu', 'nav_menu' );
+        $primary_menu = get_term_by( 'name', 'Menu 1', 'nav_menu' );
+        if ( ! $primary_menu ) {
+            $primary_menu = get_term_by( 'name', 'Menu1', 'nav_menu' );
+        }
+        if ( ! $primary_menu ) {
+            $primary_menu = get_term_by( 'name', 'Main Menu', 'nav_menu' );
+        }
         if ( ! $primary_menu ) {
             $primary_menu = get_term_by( 'name', 'Primary Menu', 'nav_menu' );
+        }
+        if ( ! $primary_menu ) {
+            $all_menus = wp_get_nav_menus();
+            if ( ! empty( $all_menus ) && is_array( $all_menus ) ) {
+                $primary_menu = $all_menus[0];
+            }
         }
 
         if ( $primary_menu ) {
@@ -201,23 +218,30 @@ class Pawfect_Demo_Importer {
             update_option( 'page_on_front', $front_page->ID );
         }
         
-        // 3. Force inject default repeater data (fixes Customizer export bugs and missing callbacks)
-        $tmpl_url = get_template_directory_uri();
+        // 3. Inject high-res remote demo imagery from live CDN/server
+        $demo_img_base = 'https://pawfect.wpmatcha.com/wp-content/themes/pawfect/assets/images';
         
-        $slider_json = '[{"title":"Welcome to Pawfect","subtitle":"Everything Your Pet Needs","text":"Discover premium pet products and services designed to keep your furry friends happy and healthy.","button_text":"Shop Now","link":"#","image_url":"' . esc_url( $tmpl_url ) . '/assets/images/hero-up.webp","open_new_tab":"no"},{"title":"Premium Pet Care","subtitle":"Quality You Can Trust","text":"From nutritious food to comfortable accessories, we provide everything your pet deserves.","button_text":"Learn More","link":"#","image_url":"' . esc_url( $tmpl_url ) . '/assets/images/hero.webp","open_new_tab":"no"}]';
+        $slider_json = '[{"title":"Welcome to Pawfect","subtitle":"Everything Your Pet Needs","text":"Discover premium pet products and services designed to keep your furry friends happy and healthy.","button_text":"Shop Now","link":"#","image_url":"' . esc_url( $demo_img_base . '/hero-up.webp' ) . '","open_new_tab":"no"},{"title":"Premium Pet Care","subtitle":"Quality You Can Trust","text":"From nutritious food to comfortable accessories, we provide everything your pet deserves.","button_text":"Learn More","link":"#","image_url":"' . esc_url( $demo_img_base . '/hero.webp' ) . '","open_new_tab":"no"}]';
         set_theme_mod( 'pawfect_main_slider_content', $slider_json );
         
-        $brands_json = '[{"image_url":"' . esc_url( $tmpl_url ) . '/assets/images/brands/brand1.webp","title":"TechCrunch","link":"#","open_new_tab":"yes","id":"customizer_repeater_press_001"},{"image_url":"' . esc_url( $tmpl_url ) . '/assets/images/brands/brand2.webp","title":"The Verge","link":"#","open_new_tab":"yes","id":"customizer_repeater_press_002"},{"image_url":"' . esc_url( $tmpl_url ) . '/assets/images/brands/brand3.webp","title":"Wired","link":"#","open_new_tab":"yes","id":"customizer_repeater_press_003"}]';
+        $brands_json = '[{"image_url":"' . esc_url( $demo_img_base . '/brands/brand1.webp' ) . '","title":"TechCrunch","link":"#","open_new_tab":"yes","id":"customizer_repeater_press_001"},{"image_url":"' . esc_url( $demo_img_base . '/brands/brand2.webp' ) . '","title":"The Verge","link":"#","open_new_tab":"yes","id":"customizer_repeater_press_002"},{"image_url":"' . esc_url( $demo_img_base . '/brands/brand3.webp' ) . '","title":"Wired","link":"#","open_new_tab":"yes","id":"customizer_repeater_press_003"}]';
         set_theme_mod( 'pawfect_press_mentions_content', $brands_json );
         
-        $testi_json = '[{"title":"Sarah Johnson","subtitle":"Dog Mom","text":"Pawfect has completely transformed how I shop for my golden retriever. The quality of their products is unmatched!","image_url":"' . esc_url( $tmpl_url ) . '/assets/images/testimonial/client-1.webp","designation":"Verified Buyer","id":"customizer_repeater_testimonial_001"},{"title":"Michael Chen","subtitle":"Cat Owner","text":"Amazing customer service and premium products. My cats are pampered with their new accessories. Worth every penny!","image_url":"' . esc_url( $tmpl_url ) . '/assets/images/testimonial/client-2.webp","designation":"Happy Customer","id":"customizer_repeater_testimonial_002"}]';
+        $testi_json = '[{"title":"Sarah Johnson","subtitle":"Dog Mom","text":"Pawfect has completely transformed how I shop for my golden retriever. The quality of their products is unmatched!","image_url":"' . esc_url( $demo_img_base . '/testimonial/client-1.webp' ) . '","designation":"Verified Buyer","id":"customizer_repeater_testimonial_001"},{"title":"Michael Chen","subtitle":"Cat Owner","text":"Amazing customer service and premium products. My cats are pampered with their new accessories. Worth every penny!","image_url":"' . esc_url( $demo_img_base . '/testimonial/client-2.webp' ) . '","designation":"Happy Customer","id":"customizer_repeater_testimonial_002"}]';
         set_theme_mod( 'pawfect_testimonial_content', $testi_json );
         
-        $port_json = '[{"image_url":"' . esc_url( $tmpl_url ) . '/assets/images/category/dog-collar.webp","title":"Premium Leather Collar","subtitle":"Accessories","link":"#","open_new_tab":"no","id":"customizer_repeater_portfolio_001"},{"image_url":"' . esc_url( $tmpl_url ) . '/assets/images/category/dog-bad.webp","title":"Orthopedic Dog Bed","subtitle":"Comfort","link":"#","open_new_tab":"no","id":"customizer_repeater_portfolio_002"},{"image_url":"' . esc_url( $tmpl_url ) . '/assets/images/category/dog-toy.webp","title":"Interactive Toy Set","subtitle":"Playtime","link":"#","open_new_tab":"no","id":"customizer_repeater_portfolio_003"}]';
+        $port_json = '[{"image_url":"' . esc_url( $demo_img_base . '/category/dog-collar.webp' ) . '","title":"Premium Leather Collar","subtitle":"Accessories","link":"#","open_new_tab":"no","id":"customizer_repeater_portfolio_001"},{"image_url":"' . esc_url( $demo_img_base . '/category/dog-bad.webp' ) . '","title":"Orthopedic Dog Bed","subtitle":"Comfort","link":"#","open_new_tab":"no","id":"customizer_repeater_portfolio_002"},{"image_url":"' . esc_url( $demo_img_base . '/category/dog-toy.webp' ) . '","title":"Interactive Toy Set","subtitle":"Playtime","link":"#","open_new_tab":"no","id":"customizer_repeater_portfolio_003"}]';
         set_theme_mod( 'pawfect_portfolio_content', $port_json );
         
-        $why_json = '[{"title":"Premium Quality","subtitle":"Guaranteed","text":"We source only the best materials for your pets.","image_url":"' . esc_url( $tmpl_url ) . '/assets/images/hero-up.webp","icon_value":"fa-star","id":"customizer_repeater_why_001"},{"title":"Fast Shipping","subtitle":"Worldwide","text":"Get your products delivered quickly and safely.","image_url":"' . esc_url( $tmpl_url ) . '/assets/images/hero-up.webp","icon_value":"fa-truck","id":"customizer_repeater_why_002"},{"title":"Trusted by Thousands","subtitle":"Happy Pets","text":"Thousands of happy pet parents trust our products.","image_url":"' . esc_url( $tmpl_url ) . '/assets/images/hero-up.webp","icon_value":"fa-shield","id":"customizer_repeater_why_003"}]';
+        $why_json = '[{"title":"Premium Quality","subtitle":"Guaranteed","text":"We source only the best materials for your pets.","image_url":"' . esc_url( $demo_img_base . '/hero-up.webp' ) . '","icon_value":"fa-star","id":"customizer_repeater_why_001"},{"title":"Fast Shipping","subtitle":"Worldwide","text":"Get your products delivered quickly and safely.","image_url":"' . esc_url( $demo_img_base . '/hero-up.webp' ) . '","icon_value":"fa-truck","id":"customizer_repeater_why_002"},{"title":"Trusted by Thousands","subtitle":"Happy Pets","text":"Thousands of happy pet parents trust our products.","image_url":"' . esc_url( $demo_img_base . '/hero-up.webp' ) . '","icon_value":"fa-shield","id":"customizer_repeater_why_003"}]';
         set_theme_mod( 'pawfect_why_choose_content', $why_json );
+
+        // Section Static Images
+        set_theme_mod( 'pawfect_crafted_image_1', esc_url( $demo_img_base . '/pet-love.webp' ) );
+        set_theme_mod( 'pawfect_crafted_image_2', esc_url( $demo_img_base . '/pet-love2.webp' ) );
+        set_theme_mod( 'pawfect_mission_background_image', esc_url( $demo_img_base . '/shop-now3.webp' ) );
+        set_theme_mod( 'pawfect_promo_timer_bg_image', esc_url( $demo_img_base . '/count-sale.webp' ) );
+        set_theme_mod( 'pawfect_promo_banner_image', esc_url( $demo_img_base . '/shop-now3.webp' ) );
         
         // Ensure WooCommerce shop pages are correctly set if WooCommerce is active
         if ( class_exists( 'WooCommerce' ) ) {

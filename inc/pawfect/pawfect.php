@@ -34,6 +34,9 @@ Pawfect_Demo_Importer::init();
 // Frontpage Sections.
 if (!function_exists('matcha_extra_frontpage_sections')) :
     function matcha_extra_frontpage_sections() {
+        if ( 'studio-care' === get_theme_mod( 'pawfect_frontpage_layout', 'default' ) && apply_filters( 'pawfect_is_pro_active', false ) ) {
+            return;
+        }
         // Different Themes.
         $activate_theme_data = wp_get_theme(); // getting current theme data.
         $activate_theme = $activate_theme_data->name;
@@ -77,7 +80,20 @@ if (!function_exists('matcha_extra_frontpage_sections')) :
 
         // Loop through enabled sections and require them
         foreach ( $enabled_sections as $section_id ) {
-            if ( ! isset( $sections_map[ $section_id ] ) || !file_exists($sections_map[ $section_id ]) ) {
+            // First check if the theme has its own template part
+            $theme_template = '';
+            if ( class_exists( 'Helpers' ) && method_exists( 'Helpers', 'get_frontpage_sections_map' ) ) {
+                $theme_map = Helpers::get_frontpage_sections_map();
+                if ( isset( $theme_map[ $section_id ]['template'] ) ) {
+                    $theme_template = locate_template( $theme_map[ $section_id ]['template'] . '.php' );
+                }
+            }
+
+            $template_to_load = ( ! empty( $theme_template ) && file_exists( $theme_template ) )
+                ? $theme_template
+                : ( $sections_map[ $section_id ] ?? '' );
+
+            if ( empty( $template_to_load ) || ! file_exists( $template_to_load ) ) {
                 continue;
             }
 
@@ -93,7 +109,7 @@ if (!function_exists('matcha_extra_frontpage_sections')) :
 
             // Buffer section execution to check if it actually outputs content
             ob_start();
-            require $sections_map[ $section_id ];
+            require $template_to_load;
             $output = ob_get_clean();
 
             if ( empty( trim( $output ) ) ) {

@@ -35,6 +35,11 @@ $autoplay_enabled = get_theme_mod('pawfect_main_slider_autoplay', true);
 $autoplay_delay = get_theme_mod('pawfect_main_slider_autoplay_delay', 5000);
 $pause_on_hover = get_theme_mod('pawfect_main_slider_pause_on_hover', true);
 $infinite_loop = get_theme_mod('pawfect_main_slider_infinite_loop', true);
+
+// Scroll down indicator settings
+$scroll_down_enabled = get_theme_mod('pawfect_main_slider_scroll_down_enable', true);
+$scroll_down_style   = get_theme_mod('pawfect_main_slider_scroll_down_style', 'chevron');
+$scroll_down_text    = get_theme_mod('pawfect_main_slider_scroll_down_text', '');
 ?>
 
 <!-- Slider Configuration Script -->
@@ -64,7 +69,7 @@ $infinite_loop = get_theme_mod('pawfect_main_slider_infinite_loop', true);
 <?php 
 $color_scheme = get_theme_mod('pawfect_main_theme_slider_color_scheme', 'pf-color-scheme-1'); /* pawfect_theme_color_scheme_injected */ 
 ?>
-<section class="<?php echo esc_attr($color_scheme); ?> pf-hero">
+<section class="<?php echo esc_attr($color_scheme); ?> pf-hero <?php echo $scroll_down_enabled ? 'pf-hero--has-scroll-down' : ''; ?>">
     <div class="swiper pf-hero-swiper"
         data-autoplay="<?php echo esc_attr( $autoplay_enabled ? 'true' : 'false' ); ?>"
         data-autoplay-delay="<?php echo esc_attr( $autoplay_delay ); ?>"
@@ -74,10 +79,14 @@ $color_scheme = get_theme_mod('pawfect_main_theme_slider_color_scheme', 'pf-colo
         <div class="swiper-wrapper">
             <?php if (!empty($pawfect_slides)): ?>
                 <?php
-                // Limit to 2 slides in free version
-                $limited_slides = array_slice($pawfect_slides, 0, 2);
+                // Limit to 2 slides in free version, unlimited in Pro
+                $is_pro = apply_filters( 'pawfect_is_pro_active', false );
+                $limited_slides = $is_pro ? $pawfect_slides : array_slice($pawfect_slides, 0, 2);
                 foreach ($limited_slides as $index => $slide):
                     $image = !empty($slide->image_url) ? esc_url($slide->image_url) : get_template_directory_uri() . '/assets/images/hero-up.webp';
+                    if (empty($image) || strpos($image, 'slide1.webp') !== false || strpos($image, 'slide2.webp') !== false) {
+                        $image = get_template_directory_uri() . '/assets/images/hero-up.webp';
+                    }
                     $title = !empty($slide->title) ? wp_kses_post($slide->title) : 'Tailored Luxury for Every Paw';
                     $subtitle = !empty($slide->subtitle) ? wp_kses_post($slide->subtitle) : '';
                     $description = !empty($slide->text) ? wp_kses_post($slide->text) : (!empty($slide->description) ? wp_kses_post($slide->description) : '');
@@ -206,6 +215,32 @@ $color_scheme = get_theme_mod('pawfect_main_theme_slider_color_scheme', 'pf-colo
         <!-- Pagination Dots -->
         <?php if (get_theme_mod('pawfect_main_slider_show_pagination', true)): ?>
             <div class="swiper-pagination pf-hero__pagination"></div>
+        <?php endif; ?>
+
+        <!-- Scroll Down Indicator -->
+        <?php if ($scroll_down_enabled): ?>
+            <a href="#primary-content" class="pf-hero__scroll-down pf-hero__scroll-down--<?php echo esc_attr($scroll_down_style); ?>" aria-label="<?php esc_attr_e('Scroll to content', 'pawfect'); ?>">
+                <?php if (!empty($scroll_down_text)): ?>
+                    <span class="pf-hero__scroll-down-text"><?php echo esc_html($scroll_down_text); ?></span>
+                <?php endif; ?>
+                <?php if ($scroll_down_style === 'mouse'): ?>
+                    <span class="pf-hero__scroll-down-mouse">
+                        <span class="pf-hero__scroll-down-wheel"></span>
+                    </span>
+                <?php elseif ($scroll_down_style === 'circle'): ?>
+                    <span class="pf-hero__scroll-down-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"></path>
+                        </svg>
+                    </span>
+                <?php else: /* chevron default */ ?>
+                    <span class="pf-hero__scroll-down-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+                        </svg>
+                    </span>
+                <?php endif; ?>
+            </a>
         <?php endif; ?>
     </div>
 </section>

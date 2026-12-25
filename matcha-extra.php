@@ -3,7 +3,7 @@
  * Plugin Name:          Matcha Extra
  * Plugin URI:           https://wpmatcha.com/matcha-extra
  * Description:          Companion plugin for WPMatcha themes. Adds extra widgets and enhanced functionality.
- * Version:              1.0.9
+ * Version:              1.1.0
  * Author:               WP Matcha
  * Author URI:           https://wpmatcha.com/
  * Tested up to:         7.0
