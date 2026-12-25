@@ -17,21 +17,12 @@ $desc_color = get_theme_mod('pawfect_promo_timer_desc_color', '#ffffff');
 $button_text = get_theme_mod('pawfect_promo_timer_button_text', __( 'SHOP NOW', 'pawfect' ));
 $button_link = get_theme_mod('pawfect_promo_timer_button_link', '#');
 $button_target = get_theme_mod('pawfect_promo_timer_button_target', '_self');
-$bg_image = get_theme_mod('pawfect_promo_timer_bg_image', get_template_directory_uri() . '/assets/images/count-sale.webp');
+$bg_image = get_theme_mod( 'pawfect_promo_timer_bg_image', get_template_directory_uri() . '/assets/images/placeholder-wide.svg' );
 $timer_date = get_theme_mod('pawfect_promo_timer_date');
 
-// If no timer date is set, automatically set it to one week from now
-if (empty($timer_date)) {
-    $timer_date = date('Y-m-d H:i', strtotime('+1 week'));
-    set_theme_mod('pawfect_promo_timer_date', $timer_date);
-}
-
-// Check if the timer has expired and reset it to one week from now
-$current_time = time();
-$timer_timestamp = strtotime($timer_date);
-if ($timer_timestamp <= $current_time) {
-    $timer_date = date('Y-m-d H:i', strtotime('+1 week'));
-    set_theme_mod('pawfect_promo_timer_date', $timer_date);
+// If no timer date is set or expired, compute a display fallback without writing to DB on frontend GET.
+if ( empty( $timer_date ) || strtotime( $timer_date ) <= time() ) {
+    $timer_date = gmdate( 'Y-m-d H:i', strtotime( '+1 week' ) );
 }
 
 ?>
@@ -76,7 +67,7 @@ $bg_class = get_query_var('pawfect_section_bg', 'pawfect-section-bg-even');
 
             <?php if ($desc): ?>
                 <p class="pf-promo-timer__desc pawfect-promo-timer-desc"
-                   <?php echo pawfect_get_aos_attrs('fade-right', 600, 100); ?>>
+                   <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-right', 600, 100) : ''; ?>>
                     <?php echo esc_html($desc); ?>
                 </p>
             <?php endif; ?>
@@ -84,7 +75,7 @@ $bg_class = get_query_var('pawfect_section_bg', 'pawfect-section-bg-even');
             <?php if ($button_text && $button_link): ?>
                 <a href="<?php echo esc_url($button_link); ?>" target="<?php echo esc_attr($button_target); ?>"
                    class="pawfect-btn pawfect-btn-primary"
-                   <?php echo pawfect_get_aos_attrs('fade-right', 600, 200); ?>>
+                   <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-right', 600, 200) : ''; ?>>
                     <span><?php echo esc_html($button_text); ?></span>
                 </a>
             <?php endif; ?>
@@ -92,7 +83,7 @@ $bg_class = get_query_var('pawfect_section_bg', 'pawfect-section-bg-even');
 
         <!-- Minimal Countdown Timer -->
         <div class="pawfect-countdown-container" data-countdown-date="<?php echo esc_attr($timer_date); ?>"
-             <?php echo pawfect_get_aos_attrs('fade-left', 800, 300); ?>>
+             <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-left', 800, 300) : ''; ?>>
             <div class="pf-promo-timer__countdown-wrap">
                 <h3 class="pf-promo-timer__countdown-title">
                     <?php echo esc_html__( 'Sale Ends In', 'pawfect' ); ?>
@@ -126,25 +117,35 @@ $bg_class = get_query_var('pawfect_section_bg', 'pawfect-section-bg-even');
 
 <?php if ($timer_date): ?>
     <script>
-       const endTime = new Date("<?php echo esc_js( $timer_date ); ?>").getTime();
-
-        const timerInterval = setInterval(function () {
-            const now = new Date().getTime();
-            const distance = endTime - now;
-            if (distance < 0) {
-                clearInterval(timerInterval);
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("cd-days").textContent = days.toString().padStart(2, '0');
-            document.getElementById("cd-hours").textContent = hours.toString().padStart(2, '0');
-            document.getElementById("cd-minutes").textContent = minutes.toString().padStart(2, '0');
-            document.getElementById("cd-seconds").textContent = seconds.toString().padStart(2, '0');
-        }, 1000);
+       (function () {
+           var daysEl = document.getElementById("cd-days");
+           var hoursEl = document.getElementById("cd-hours");
+           var minsEl = document.getElementById("cd-minutes");
+           var secsEl = document.getElementById("cd-seconds");
+           if (!daysEl || !hoursEl || !minsEl || !secsEl) {
+               return;
+           }
+           <?php
+           $timer_iso_ts = strtotime( $timer_date );
+           $timer_iso    = false !== $timer_iso_ts ? gmdate( 'Y-m-d\TH:i:s\Z', $timer_iso_ts ) : str_replace( ' ', 'T', $timer_date );
+           ?>
+           var endTime = new Date("<?php echo esc_js( $timer_iso ); ?>").getTime();
+           var timerInterval = setInterval(function () {
+               var now = new Date().getTime();
+               var distance = endTime - now;
+               if (distance < 0) {
+                   clearInterval(timerInterval);
+                   return;
+               }
+               var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+               var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+               var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+               var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+               daysEl.textContent = days.toString().padStart(2, '0');
+               hoursEl.textContent = hours.toString().padStart(2, '0');
+               minsEl.textContent = minutes.toString().padStart(2, '0');
+               secsEl.textContent = seconds.toString().padStart(2, '0');
+           }, 1000);
+       })();
     </script>
 <?php endif; ?>

@@ -91,10 +91,10 @@ if (!empty($raw)) {
             <div class="pf-portfolio__grid <?php echo esc_attr($column_classes); ?>">
             <?php
                 $default_images = array(
-                    PAWFECT_THEME_URL . '/assets/images/category/dog-food.webp',
-                    PAWFECT_THEME_URL . '/assets/images/category/dog-toy.webp',
-                    PAWFECT_THEME_URL . '/assets/images/category/dog-collar.webp',
-                    PAWFECT_THEME_URL . '/assets/images/category/dog-bad.webp',
+                    ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
+                    ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
+                    ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
+                    ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
                 );
                 
                 foreach ($categories as $index => $item):

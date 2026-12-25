@@ -35,7 +35,7 @@
 	<wp:base_site_url>https://pawfect.wpmatcha.com/</wp:base_site_url>
 	<wp:base_blog_url>https://pawfect.wpmatcha.com</wp:base_blog_url>
 
-		<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[admin]]></wp:author_login><wp:author_email><![CDATA[fonepick077@gmail.com]]></wp:author_email><wp:author_display_name><![CDATA[admin]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
+		<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[admin]]></wp:author_login><wp:author_email><![CDATA[demo@wpmatcha.example]]></wp:author_email><wp:author_display_name><![CDATA[admin]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
 
 		<wp:category>
 		<wp:term_id>18</wp:term_id>
@@ -2042,7 +2042,7 @@
 		<link>https://pawfect.wpmatcha.com/sample-page/</link>
 		<pubDate>Thu, 16 Oct 2025 14:27:35 +0000</pubDate>
 		<dc:creator><![CDATA[admin]]></dc:creator>
-		<guid isPermaLink="false">http://pawfect.wpmatcha.com/?page_id=2</guid>
+		<guid isPermaLink="false">https://pawfect.wpmatcha.com/?page_id=2</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph -->
 <p>This is an example page. It's different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this:</p>
@@ -2088,13 +2088,13 @@
 		<link>https://pawfect.wpmatcha.com/?page_id=3</link>
 		<pubDate>Sun, 15 Nov 2026 14:08:10 +0000</pubDate>
 		<dc:creator><![CDATA[admin]]></dc:creator>
-		<guid isPermaLink="false">http://pawfect.wpmatcha.com/?page_id=3</guid>
+		<guid isPermaLink="false">https://pawfect.wpmatcha.com/?page_id=3</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:heading -->
 <h2 class="wp-block-heading">Who we are</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><strong class="privacy-policy-tutorial">Suggested text: </strong>Our website address is: http://pawfect.wpmatcha.com.</p>
+<p><strong class="privacy-policy-tutorial">Suggested text: </strong>Our website address is: https://pawfect.wpmatcha.com.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Comments</h2>
@@ -3354,7 +3354,7 @@
 		<link>https://pawfect.wpmatcha.com/blog/2026/11/15/hello-world/</link>
 		<pubDate>Sun, 15 Nov 2026 14:08:10 +0000</pubDate>
 		<dc:creator><![CDATA[admin]]></dc:creator>
-		<guid isPermaLink="false">http://pawfect.wpmatcha.com/?p=1</guid>
+		<guid isPermaLink="false">https://pawfect.wpmatcha.com/?p=1</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph -->
 <p>Welcome to WordPress. This is your first post. Edit or delete it, then start writing!</p>
@@ -3375,55 +3375,6 @@
 		<wp:post_password><![CDATA[]]></wp:post_password>
 		<wp:is_sticky>0</wp:is_sticky>
 										<category domain="category" nicename="uncategorized"><![CDATA[Uncategorized]]></category>
-						<wp:comment>
-			<wp:comment_id>1</wp:comment_id>
-			<wp:comment_author><![CDATA[A WordPress Commenter]]></wp:comment_author>
-			<wp:comment_author_email><![CDATA[wapuu@wordpress.example]]></wp:comment_author_email>
-			<wp:comment_author_url>https://wordpress.org/</wp:comment_author_url>
-			<wp:comment_author_IP><![CDATA[]]></wp:comment_author_IP>
-			<wp:comment_date><![CDATA[2026-11-15 14:08:10]]></wp:comment_date>
-			<wp:comment_date_gmt><![CDATA[2026-11-15 14:08:10]]></wp:comment_date_gmt>
-			<wp:comment_content><![CDATA[Hi, this is a comment.
-To get started with moderating, editing, and deleting comments, please visit the Comments screen in the dashboard.
-Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp:comment_content>
-			<wp:comment_approved><![CDATA[1]]></wp:comment_approved>
-			<wp:comment_type><![CDATA[comment]]></wp:comment_type>
-			<wp:comment_parent>0</wp:comment_parent>
-			<wp:comment_user_id>0</wp:comment_user_id>
-							</wp:comment>
-					<wp:comment>
-			<wp:comment_id>2</wp:comment_id>
-			<wp:comment_author><![CDATA[A WordPress Commenter]]></wp:comment_author>
-			<wp:comment_author_email><![CDATA[wapuu@wordpress.example]]></wp:comment_author_email>
-			<wp:comment_author_url>https://wpmatcha.com/</wp:comment_author_url>
-			<wp:comment_author_IP><![CDATA[]]></wp:comment_author_IP>
-			<wp:comment_date><![CDATA[2025-10-16 14:27:35]]></wp:comment_date>
-			<wp:comment_date_gmt><![CDATA[2025-10-16 14:27:35]]></wp:comment_date_gmt>
-			<wp:comment_content><![CDATA[Hi, this is a comment.
-To get started with moderating, editing, and deleting comments, please visit the Comments screen in the dashboard.
-Commenter avatars come from <a href=\"https://gravatar.com/\" rel=\"nofollow ugc\">Gravatar</a>.]]></wp:comment_content>
-			<wp:comment_approved><![CDATA[1]]></wp:comment_approved>
-			<wp:comment_type><![CDATA[comment]]></wp:comment_type>
-			<wp:comment_parent>0</wp:comment_parent>
-			<wp:comment_user_id>0</wp:comment_user_id>
-							</wp:comment>
-					<wp:comment>
-			<wp:comment_id>8</wp:comment_id>
-			<wp:comment_author><![CDATA[Arden]]></wp:comment_author>
-			<wp:comment_author_email><![CDATA[ardeneastwood399@yahoo.com]]></wp:comment_author_email>
-			<wp:comment_author_url></wp:comment_author_url>
-			<wp:comment_author_IP><![CDATA[196.247.240.11]]></wp:comment_author_IP>
-			<wp:comment_date><![CDATA[2026-11-21 10:01:58]]></wp:comment_date>
-			<wp:comment_date_gmt><![CDATA[2026-11-21 10:01:58]]></wp:comment_date_gmt>
-			<wp:comment_content><![CDATA[At this time I am going to do my breakfast, when having my breakfast coming 
-yet again to read more news.
-
-Feel free to visit my webpage - <a href="https://bonusstats.com/en/bonus-sportaza" rel="nofollow ugc">https://bonusstats.com/en/bonus-sportaza</a>]]></wp:comment_content>
-			<wp:comment_approved><![CDATA[0]]></wp:comment_approved>
-			<wp:comment_type><![CDATA[comment]]></wp:comment_type>
-			<wp:comment_parent>0</wp:comment_parent>
-			<wp:comment_user_id>0</wp:comment_user_id>
-							</wp:comment>
 					</item>
 					<item>
 		<title><![CDATA[Blog]]></title>
@@ -3949,24 +3900,6 @@ Designed with both aesthetics and functionality in mind, this bowl is substantia
 		<wp:meta_key><![CDATA[_product_image_gallery]]></wp:meta_key>
 		<wp:meta_value><![CDATA[108,107]]></wp:meta_value>
 		</wp:postmeta>
-							<wp:comment>
-			<wp:comment_id>7</wp:comment_id>
-			<wp:comment_author><![CDATA[sfokcertopsde]]></wp:comment_author>
-			<wp:comment_author_email><![CDATA[Purdy68782@gmail.com]]></wp:comment_author_email>
-			<wp:comment_author_url></wp:comment_author_url>
-			<wp:comment_author_IP><![CDATA[45.71.17.111]]></wp:comment_author_IP>
-			<wp:comment_date><![CDATA[2026-11-17 06:21:59]]></wp:comment_date>
-			<wp:comment_date_gmt><![CDATA[2026-11-17 06:21:59]]></wp:comment_date_gmt>
-			<wp:comment_content><![CDATA[Hiya! I know this is kinda off topic however I'd figured I'd ask. Would you be interested in trading links or maybe guest writing a blog post or vice-versa? My site goes over a lot of the same subjects as yours and I believe we could greatly benefit from each other. If you're interested feel free to shoot me an email. I look forward to hearing from you! Terrific blog by the way!]]></wp:comment_content>
-			<wp:comment_approved><![CDATA[0]]></wp:comment_approved>
-			<wp:comment_type><![CDATA[review]]></wp:comment_type>
-			<wp:comment_parent>0</wp:comment_parent>
-			<wp:comment_user_id>0</wp:comment_user_id>
-						<wp:commentmeta>
-	<wp:meta_key><![CDATA[verified]]></wp:meta_key>
-			<wp:meta_value><![CDATA[0]]></wp:meta_value>
-			</wp:commentmeta>
-							</wp:comment>
 					</item>
 					<item>
 		<title><![CDATA[The Wanderlust Pet Travel Water Bottle - Rose Gold Edition]]></title>
@@ -4213,24 +4146,6 @@ Features:
 		<wp:meta_key><![CDATA[_product_image_gallery]]></wp:meta_key>
 		<wp:meta_value><![CDATA[117,116]]></wp:meta_value>
 		</wp:postmeta>
-							<wp:comment>
-			<wp:comment_id>6</wp:comment_id>
-			<wp:comment_author><![CDATA[sfokcer topsde]]></wp:comment_author>
-			<wp:comment_author_email><![CDATA[Laufer42248@gmail.com]]></wp:comment_author_email>
-			<wp:comment_author_url></wp:comment_author_url>
-			<wp:comment_author_IP><![CDATA[204.217.131.143]]></wp:comment_author_IP>
-			<wp:comment_date><![CDATA[2026-11-17 05:25:42]]></wp:comment_date>
-			<wp:comment_date_gmt><![CDATA[2026-11-17 05:25:42]]></wp:comment_date_gmt>
-			<wp:comment_content><![CDATA[I was very pleased to find this web-site.I wanted to thanks for your time for this wonderful read!! I definitely enjoying every little bit of it and I have you bookmarked to check out new stuff you blog post.]]></wp:comment_content>
-			<wp:comment_approved><![CDATA[0]]></wp:comment_approved>
-			<wp:comment_type><![CDATA[review]]></wp:comment_type>
-			<wp:comment_parent>0</wp:comment_parent>
-			<wp:comment_user_id>0</wp:comment_user_id>
-						<wp:commentmeta>
-	<wp:meta_key><![CDATA[verified]]></wp:meta_key>
-			<wp:meta_value><![CDATA[0]]></wp:meta_value>
-			</wp:commentmeta>
-							</wp:comment>
 					</item>
 					<item>
 		<title><![CDATA[Cloud Comfort Plush Calming Pet Bed]]></title>
@@ -4239,13 +4154,13 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/?post_type=product&#038;p=120</guid>
 		<description></description>
-		<content:encoded><![CDATA[The Cloud Comfort Plush Calming Pet Bed is an oasis of tranquility for your furry companion. Engineered with deeply cushioned, high-loft faux fur, this bed mimics a mother's embrace, offering a secure and calming environment that helps reduce anxiety and promotes better sleep. <span class="citation-3 citation-end-3">The circular design with raised edges provides head and neck support, while the super-soft filling cradles your pet in unparalleled comfort.</span> Its elegant, neutral tone blends seamlessly with any home décor, making it as stylish as it is cozy. The removable, machine-washable cover ensures effortless cleaning and lasting freshness.
-<div class="source-inline-chip-container ng-star-inserted"></div>
+		<content:encoded><![CDATA[The Cloud Comfort Plush Calming Pet Bed is an oasis of tranquility for your furry companion. Engineered with deeply cushioned, high-loft faux fur, this bed mimics a mother's embrace, offering a secure and calming environment that helps reduce anxiety and promotes better sleep. The circular design with raised edges provides head and neck support, while the super-soft filling cradles your pet in unparalleled comfort. Its elegant, neutral tone blends seamlessly with any home décor, making it as stylish as it is cozy. The removable, machine-washable cover ensures effortless cleaning and lasting freshness.
+
 <b>Features:</b>
 <ul>
  	<li><b>Ultra-Soft Faux Fur:</b> Provides a warm, luxurious, and calming experience.</li>
- 	<li><b><span class="citation-2">Donut Shape with Raised Rim:</span></b><span class="citation-2 citation-end-2"> Offers head and neck support, promoting a sense of security.</span>
-<div class="source-inline-chip-container ng-star-inserted"></div></li>
+ 	<li><b>Donut Shape with Raised Rim:</b> Offers head and neck support, promoting a sense of security.
+</li>
  	<li><b>Deeply Cushioned Filling:</b> Superior orthopedic support and pressure relief for joints.</li>
  	<li><b>Machine-Washable Cover:</b> Easy to remove and clean for lasting hygiene.</li>
  	<li><b>Non-Slip Bottom:</b> Keeps the bed securely in place on any surface.</li>
@@ -4514,20 +4429,6 @@ Features:
 		<wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key>
 		<wp:meta_value><![CDATA[187]]></wp:meta_value>
 		</wp:postmeta>
-							<wp:comment>
-			<wp:comment_id>3</wp:comment_id>
-			<wp:comment_author><![CDATA[sfokcertopsde]]></wp:comment_author>
-			<wp:comment_author_email><![CDATA[Tu49898@gmail.com]]></wp:comment_author_email>
-			<wp:comment_author_url></wp:comment_author_url>
-			<wp:comment_author_IP><![CDATA[191.102.129.234]]></wp:comment_author_IP>
-			<wp:comment_date><![CDATA[2026-11-17 00:46:59]]></wp:comment_date>
-			<wp:comment_date_gmt><![CDATA[2026-11-17 00:46:59]]></wp:comment_date_gmt>
-			<wp:comment_content><![CDATA[I really appreciate this post. I've been looking all over for this! Thank goodness I found it on Bing. You've made my day! Thx again]]></wp:comment_content>
-			<wp:comment_approved><![CDATA[0]]></wp:comment_approved>
-			<wp:comment_type><![CDATA[comment]]></wp:comment_type>
-			<wp:comment_parent>0</wp:comment_parent>
-			<wp:comment_user_id>0</wp:comment_user_id>
-							</wp:comment>
 					</item>
 					<item>
 		<title><![CDATA[The Seasonal Shed: Essential Tips for Managing Your Pet's Coat Health]]></title>
@@ -4724,20 +4625,6 @@ Features:
 		<wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key>
 		<wp:meta_value><![CDATA[193]]></wp:meta_value>
 		</wp:postmeta>
-							<wp:comment>
-			<wp:comment_id>5</wp:comment_id>
-			<wp:comment_author><![CDATA[sfokcer topsde]]></wp:comment_author>
-			<wp:comment_author_email><![CDATA[Gillmor13683@gmail.com]]></wp:comment_author_email>
-			<wp:comment_author_url></wp:comment_author_url>
-			<wp:comment_author_IP><![CDATA[206.232.1.22]]></wp:comment_author_IP>
-			<wp:comment_date><![CDATA[2026-11-17 03:24:25]]></wp:comment_date>
-			<wp:comment_date_gmt><![CDATA[2026-11-17 03:24:25]]></wp:comment_date_gmt>
-			<wp:comment_content><![CDATA[I would like to thnkx for the efforts you have put in writing this blog. I am hoping the same high-grade blog post from you in the upcoming as well. In fact your creative writing abilities has inspired me to get my own blog now. Really the blogging is spreading its wings quickly. Your write up is a good example of it.]]></wp:comment_content>
-			<wp:comment_approved><![CDATA[0]]></wp:comment_approved>
-			<wp:comment_type><![CDATA[comment]]></wp:comment_type>
-			<wp:comment_parent>0</wp:comment_parent>
-			<wp:comment_user_id>0</wp:comment_user_id>
-							</wp:comment>
 					</item>
 					<item>
 		<title><![CDATA[work sans;normal;400;100%;U+0-10FFFF]]></title>
@@ -4746,7 +4633,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/work-sansnormal400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"\"Work Sans\"","fontStyle":"normal","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K0nXNi0Dp6_cOyA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/work-sans/work-sans-400-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"\"Work Sans\"","fontStyle":"normal","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K0nXNi0Dp6_cOyA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/work-sans/work-sans-400-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>88</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -4770,7 +4657,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/work-sansitalic400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"\"Work Sans\"","fontStyle":"italic","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGU3msJpo3ZKyDSQQ.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/work-sans/work-sans-400-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"\"Work Sans\"","fontStyle":"italic","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGU3msJpo3ZKyDSQQ.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/work-sans/work-sans-400-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>89</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -4794,7 +4681,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/ralewaynormal700100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Raleway","fontStyle":"normal","fontWeight":"700","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/1Ptxg8zYS_SKggPN4iEgvnHyvveLxVs9pYCKNLA3JC9c.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/raleway/raleway-700-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Raleway","fontStyle":"normal","fontWeight":"700","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/1Ptxg8zYS_SKggPN4iEgvnHyvveLxVs9pYCKNLA3JC9c.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/raleway/raleway-700-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>90</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -4818,7 +4705,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/ralewayitalic700100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Raleway","fontStyle":"italic","fontWeight":"700","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/1Pt_g8zYS_SKggPNyCgSQamb1W0lwk4S4Y_LPrEVIT9c2c8.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/raleway/raleway-700-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Raleway","fontStyle":"italic","fontWeight":"700","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/1Pt_g8zYS_SKggPNyCgSQamb1W0lwk4S4Y_LPrEVIT9c2c8.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/raleway/raleway-700-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>91</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -5198,24 +5085,6 @@ Features:
 		<wp:meta_key><![CDATA[_product_image_gallery]]></wp:meta_key>
 		<wp:meta_value><![CDATA[138,139]]></wp:meta_value>
 		</wp:postmeta>
-							<wp:comment>
-			<wp:comment_id>4</wp:comment_id>
-			<wp:comment_author><![CDATA[sfokcertopsde]]></wp:comment_author>
-			<wp:comment_author_email><![CDATA[Bartin24297@gmail.com]]></wp:comment_author_email>
-			<wp:comment_author_url></wp:comment_author_url>
-			<wp:comment_author_IP><![CDATA[191.102.129.163]]></wp:comment_author_IP>
-			<wp:comment_date><![CDATA[2026-11-17 02:57:27]]></wp:comment_date>
-			<wp:comment_date_gmt><![CDATA[2026-11-17 02:57:27]]></wp:comment_date_gmt>
-			<wp:comment_content><![CDATA[great post, very informative. I wonder why the other specialists of this sector don't notice this. You should continue your writing. I am confident, you have a great readers' base already!]]></wp:comment_content>
-			<wp:comment_approved><![CDATA[0]]></wp:comment_approved>
-			<wp:comment_type><![CDATA[review]]></wp:comment_type>
-			<wp:comment_parent>0</wp:comment_parent>
-			<wp:comment_user_id>0</wp:comment_user_id>
-						<wp:commentmeta>
-	<wp:meta_key><![CDATA[verified]]></wp:meta_key>
-			<wp:meta_value><![CDATA[0]]></wp:meta_value>
-			</wp:commentmeta>
-							</wp:comment>
 					</item>
 					<item>
 		<title><![CDATA[The Cloud Nine Cozy Pet Bed - Chunky Knit Comfort]]></title>
@@ -5232,8 +5101,8 @@ Features:
  	<li><b>Ultra-Plush Sherpa Interior:</b> Lined with incredibly soft and warm sherpa fleece for a cozy, inviting sleeping surface that pets adore.</li>
  	<li><b>Supportive Bolster Design:</b> The raised knit sides offer a sense of security and a perfect headrest for your pet, promoting deeper sleep.</li>
  	<li><b>Premium Fill:</b> Generously stuffed with high-quality, resilient filling to maintain shape and provide orthopedic support.</li>
- 	<li><b>Non-Slip Base:</b><span class="citation-7 citation-end-7"> Features a discreet non-slip bottom to keep the bed securely in place on any floor surface.</span>
-<div class="source-inline-chip-container ng-star-inserted"></div></li>
+ 	<li><b>Non-Slip Base:</b> Features a discreet non-slip bottom to keep the bed securely in place on any floor surface.
+</li>
  	<li><b>Machine Washable:</b> Designed for easy cleaning, maintaining freshness and hygiene for your pet's favorite spot.</li>
  	<li><b>Elegant &amp; Modern Aesthetics:</b> Neutral tones and sophisticated texture ensure this pet bed enhances your home decor.</li>
  	<li><b>Perfect for Small Pets:</b> Sized ideally for cats, small dog breeds, puppies, or other small companion animals seeking comfort and security.</li>
@@ -5474,7 +5343,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/internormal400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"normal","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZ1rib2Bg-4.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-400-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"normal","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZ1rib2Bg-4.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-400-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>193</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5498,7 +5367,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/internormal500100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"normal","fontWeight":"500","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZ1rib2Bg-4.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-500-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"normal","fontWeight":"500","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZ1rib2Bg-4.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-500-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>194</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5522,7 +5391,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/internormal600100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"normal","fontWeight":"600","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZ1rib2Bg-4.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-600-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"normal","fontWeight":"600","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZ1rib2Bg-4.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-600-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>195</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5546,7 +5415,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/interitalic400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"italic","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dthiJ-Ek-7MeA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-400-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"italic","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dthiJ-Ek-7MeA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-400-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>196</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5570,7 +5439,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/interitalic500100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"italic","fontWeight":"500","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc69thiJ-Ek-7MeA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-500-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"italic","fontWeight":"500","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc69thiJ-Ek-7MeA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-500-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>197</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5594,7 +5463,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/interitalic600100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"italic","fontWeight":"600","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcB9xhiJ-Ek-7MeA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-600-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Inter","fontStyle":"italic","fontWeight":"600","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcB9xhiJ-Ek-7MeA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/inter/inter-600-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>198</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5618,7 +5487,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/bodoni-modanormal400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"\"Bodoni Moda\"","fontStyle":"normal","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oU7awIVytVjMYwE.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/bodoni-moda/bodoni-moda-400-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"\"Bodoni Moda\"","fontStyle":"normal","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oU7awIVytVjMYwE.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/bodoni-moda/bodoni-moda-400-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>199</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5642,7 +5511,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/bodoni-modaitalic400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"\"Bodoni Moda\"","fontStyle":"italic","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZKMN4tHrJcwHqoQ.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/bodoni-moda/bodoni-moda-400-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"\"Bodoni Moda\"","fontStyle":"italic","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZKMN4tHrJcwHqoQ.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/bodoni-moda/bodoni-moda-400-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>200</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5666,7 +5535,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/overpassnormal300100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Overpass","fontStyle":"normal","fontWeight":"300","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/qFda35WCmI96Ajtm83upeyoaX6QPnlo6ovPrPJCLtce-og.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/overpass/overpass-300-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Overpass","fontStyle":"normal","fontWeight":"300","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/qFda35WCmI96Ajtm83upeyoaX6QPnlo6ovPrPJCLtce-og.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/overpass/overpass-300-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>201</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5690,7 +5559,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/overpassnormal400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Overpass","fontStyle":"normal","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/qFda35WCmI96Ajtm83upeyoaX6QPnlo6_PPrPJCLtce-og.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/overpass/overpass-400-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Overpass","fontStyle":"normal","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/qFda35WCmI96Ajtm83upeyoaX6QPnlo6_PPrPJCLtce-og.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/overpass/overpass-400-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>202</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5714,7 +5583,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/overpassitalic300100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Overpass","fontStyle":"italic","fontWeight":"300","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/qFdU35WCmI96Ajtm81GgSdXCNs-VMF0vNLBdepqKl8Kuosgz.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/overpass/overpass-300-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Overpass","fontStyle":"italic","fontWeight":"300","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/qFdU35WCmI96Ajtm81GgSdXCNs-VMF0vNLBdepqKl8Kuosgz.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/overpass/overpass-300-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>203</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5738,7 +5607,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/overpassitalic400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Overpass","fontStyle":"italic","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/qFdU35WCmI96Ajtm81GgSdXCNs-VMF0vNLADepqKl8Kuosgz.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/overpass/overpass-400-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Overpass","fontStyle":"italic","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/qFdU35WCmI96Ajtm81GgSdXCNs-VMF0vNLADepqKl8Kuosgz.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/overpass/overpass-400-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>204</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5762,7 +5631,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/albert-sansnormal700100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"\"Albert Sans\"","fontStyle":"normal","fontWeight":"700","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/i7dZIFdwYjGaAMFtZd_QA3xXSKZqhr-TenSHTJT_qY32TxAj1g.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/albert-sans/albert-sans-700-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"\"Albert Sans\"","fontStyle":"normal","fontWeight":"700","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/i7dZIFdwYjGaAMFtZd_QA3xXSKZqhr-TenSHTJT_qY32TxAj1g.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/albert-sans/albert-sans-700-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>205</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5786,7 +5655,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/albert-sansitalic700100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"\"Albert Sans\"","fontStyle":"italic","fontWeight":"700","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/i7dfIFdwYjGaAMFtZd_QA1Zeelmy79QJ1HOSY9Dw6If3bRUz1r5t.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/albert-sans/albert-sans-700-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"\"Albert Sans\"","fontStyle":"italic","fontWeight":"700","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/i7dfIFdwYjGaAMFtZd_QA1Zeelmy79QJ1HOSY9Dw6If3bRUz1r5t.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/albert-sans/albert-sans-700-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>206</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5810,7 +5679,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/loranormal400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Lora","fontStyle":"normal","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/0QI6MX1D_JOuGQbT0gvTJPa787weuyJDmKxemMeZ.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/lora/lora-400-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Lora","fontStyle":"normal","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/0QI6MX1D_JOuGQbT0gvTJPa787weuyJDmKxemMeZ.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/lora/lora-400-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>207</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5834,7 +5703,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/loraitalic400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Lora","fontStyle":"italic","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/0QI8MX1D_JOuMw_hLdO6T2wV9KnW-MoFkq18ndeZzZ0.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/lora/lora-400-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Lora","fontStyle":"italic","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/0QI8MX1D_JOuMw_hLdO6T2wV9KnW-MoFkq18ndeZzZ0.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/lora/lora-400-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>208</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5858,7 +5727,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/montserratnormal500100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Montserrat","fontStyle":"normal","fontWeight":"500","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtZ6Ew7Y3tcoqK5.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/montserrat/montserrat-500-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Montserrat","fontStyle":"normal","fontWeight":"500","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtZ6Ew7Y3tcoqK5.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/montserrat/montserrat-500-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>209</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5882,7 +5751,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/montserratnormal700100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Montserrat","fontStyle":"normal","fontWeight":"700","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w7Y3tcoqK5.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/montserrat/montserrat-700-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Montserrat","fontStyle":"normal","fontWeight":"700","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w7Y3tcoqK5.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/montserrat/montserrat-700-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>210</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:44]]></wp:post_date>
@@ -5906,7 +5775,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/montserratitalic500100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Montserrat","fontStyle":"italic","fontWeight":"500","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/JTUFjIg1_i6t8kCHKm459Wx7xQYXK0vOoz6jq5Z9aXp-p7K5ILg.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/montserrat/montserrat-500-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Montserrat","fontStyle":"italic","fontWeight":"500","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/JTUFjIg1_i6t8kCHKm459Wx7xQYXK0vOoz6jq5Z9aXp-p7K5ILg.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/montserrat/montserrat-500-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>211</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -5930,7 +5799,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/montserratitalic700100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Montserrat","fontStyle":"italic","fontWeight":"700","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/JTUFjIg1_i6t8kCHKm459Wx7xQYXK0vOoz6jq0N6aXp-p7K5ILg.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/montserrat/montserrat-700-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Montserrat","fontStyle":"italic","fontWeight":"700","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/JTUFjIg1_i6t8kCHKm459Wx7xQYXK0vOoz6jq0N6aXp-p7K5ILg.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/montserrat/montserrat-700-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>212</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -5954,7 +5823,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/arvonormal400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Arvo","fontStyle":"normal","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/tDbD2oWUg0MKmSUa7Lzr7vs.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/arvo/arvo-400-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Arvo","fontStyle":"normal","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/tDbD2oWUg0MKmSUa7Lzr7vs.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/arvo/arvo-400-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>213</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -5978,7 +5847,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/arvoitalic400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Arvo","fontStyle":"italic","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/tDbN2oWUg0MKqSIQ7Z7u_vvijQ.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/arvo/arvo-400-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Arvo","fontStyle":"italic","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/tDbN2oWUg0MKqSIQ7Z7u_vvijQ.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/arvo/arvo-400-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>214</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6002,7 +5871,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/rubiknormal400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Rubik","fontStyle":"normal","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-B4i1VU80V4bVkA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/rubik/rubik-400-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Rubik","fontStyle":"normal","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-B4i1VU80V4bVkA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/rubik/rubik-400-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>215</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6026,7 +5895,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/rubiknormal800100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Rubik","fontStyle":"normal","fontWeight":"800","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-h4-1VU80V4bVkA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/rubik/rubik-800-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Rubik","fontStyle":"normal","fontWeight":"800","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-h4-1VU80V4bVkA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/rubik/rubik-800-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>216</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6050,7 +5919,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/rubikitalic400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Rubik","fontStyle":"italic","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8tdE0U1dYPFkJ1O.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/rubik/rubik-400-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Rubik","fontStyle":"italic","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8tdE0U1dYPFkJ1O.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/rubik/rubik-400-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>217</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6074,7 +5943,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/rubikitalic800100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Rubik","fontStyle":"italic","fontWeight":"800","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8vdFEU1dYPFkJ1O.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/rubik/rubik-800-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Rubik","fontStyle":"italic","fontWeight":"800","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8vdFEU1dYPFkJ1O.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/rubik/rubik-800-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>218</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6098,7 +5967,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/newsreadernormal400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Newsreader","fontStyle":"normal","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438weI_ACexEPjCggA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/newsreader/newsreader-400-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Newsreader","fontStyle":"normal","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438weI_ACexEPjCggA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/newsreader/newsreader-400-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>219</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6122,7 +5991,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/newsreaderitalic400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Newsreader","fontStyle":"italic","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLP4obnf7fTXglsMwoT-ZFHDWwgECi.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/newsreader/newsreader-400-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Newsreader","fontStyle":"italic","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLP4obnf7fTXglsMwoT-ZFHDWwgECi.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/newsreader/newsreader-400-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>220</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6146,7 +6015,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/cormorantnormal400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Cormorant","fontStyle":"normal","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/H4c2BXOCl9bbnla_nHIA47NMUjsNbCVrFhFTQ7Fg7A2uwYs.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/cormorant/cormorant-400-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Cormorant","fontStyle":"normal","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/H4c2BXOCl9bbnla_nHIA47NMUjsNbCVrFhFTQ7Fg7A2uwYs.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/cormorant/cormorant-400-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>221</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6170,7 +6039,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/cormorantnormal500100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Cormorant","fontStyle":"normal","fontWeight":"500","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/H4c2BXOCl9bbnla_nHIA47NMUjsNbCVrFiNTQ7Fg7A2uwYs.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/cormorant/cormorant-500-normal.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Cormorant","fontStyle":"normal","fontWeight":"500","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/H4c2BXOCl9bbnla_nHIA47NMUjsNbCVrFiNTQ7Fg7A2uwYs.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/cormorant/cormorant-500-normal.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>222</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6194,7 +6063,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/cormorantitalic400100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Cormorant","fontStyle":"italic","fontWeight":"400","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/H4c0BXOCl9bbnla_nHIq6oGzilJm9otsA9kQq_dq7S-r0YvxdA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/cormorant/cormorant-400-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Cormorant","fontStyle":"italic","fontWeight":"400","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/H4c0BXOCl9bbnla_nHIq6oGzilJm9otsA9kQq_dq7S-r0YvxdA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/cormorant/cormorant-400-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>223</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>
@@ -6216,7 +6085,7 @@ Features:
 		<link>https://pawfect.wpmatcha.com/blog/2026/11/15/navigation/</link>
 		<pubDate>Sun, 15 Nov 2026 14:08:11 +0000</pubDate>
 		<dc:creator><![CDATA[]]></dc:creator>
-		<guid isPermaLink="false">http://pawfect.wpmatcha.com/index.php/2026/11/15/navigation/</guid>
+		<guid isPermaLink="false">https://pawfect.wpmatcha.com/index.php/2026/11/15/navigation/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:page-list /-->]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -6267,7 +6136,7 @@ Features:
 		<dc:creator><![CDATA[admin]]></dc:creator>
 		<guid isPermaLink="false">https://pawfect.wpmatcha.com/2025/10/17/cormorantitalic500100u0-10ffff/</guid>
 		<description></description>
-		<content:encoded><![CDATA[{"fontFamily":"Cormorant","fontStyle":"italic","fontWeight":"500","src":"http://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/H4c0BXOCl9bbnla_nHIq6oGzilJm9otsA9kQmfdq7S-r0YvxdA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/cormorant/cormorant-500-italic.svg"}]]></content:encoded>
+		<content:encoded><![CDATA[{"fontFamily":"Cormorant","fontStyle":"italic","fontWeight":"500","src":"https://pawfect.wpmatcha.com/wp-content/uploads/sites/4/fonts/H4c0BXOCl9bbnla_nHIq6oGzilJm9otsA9kQmfdq7S-r0YvxdA.woff2","preview":"https://s.w.org/images/fonts/wp-6.7/previews/cormorant/cormorant-500-italic.svg"}]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>224</wp:post_id>
 		<wp:post_date><![CDATA[2025-10-17 12:54:45]]></wp:post_date>

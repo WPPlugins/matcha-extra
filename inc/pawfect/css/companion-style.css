@@ -38,7 +38,7 @@
 .pawfect-max-w-4xl { max-width: 56rem; }
 .pawfect-inline-block { display: inline-block; }
 .pawfect-px-8 { padding-left: 2rem; padding-right: 2rem; }
-.pawfect-py-4 { padding-left: 1rem; padding-right: 1rem; }
+.pawfect-py-4 { padding-top: 1rem; padding-bottom: 1rem; }
 .pawfect-rounded-full { border-radius: 9999px; }
 .pawfect-transition-all { transition: all 0.3s ease; }
 .pawfect-duration-300 { transition-duration: 300ms; }
@@ -56,8 +56,8 @@
 .pawfect-clearfix::after { content: ""; display: table; clear: both; }
 
 /* Primary Color Variables */
-.pawfect-bg-primary { background-color: var(--primary-color); }
-.pawfect-text-primary { color: var(--primary-color); }
+.pawfect-bg-primary { background-color: var(--pawfect-primary, var(--pf-primary, #F4A259)); }
+.pawfect-text-primary { color: var(--pawfect-primary, var(--pf-primary, #F4A259)); }
 
 /* Hover Effects */
 .pawfect-bg-primary:hover,
@@ -109,7 +109,7 @@
 
 .pawfect-hero-slider .swiper-pagination-bullet-active {
     opacity: 1;
-    background: var(--primary-color);
+    background: var(--pawfect-primary, var(--pf-primary, #F4A259));
 }
 
 /* --- Hero Scroll Down Indicator --- */
@@ -167,8 +167,8 @@
 }
 
 .pf-hero__scroll-down--chevron:hover .pf-hero__scroll-down-icon {
-    background: var(--primary-color, #F4A259);
-    border-color: var(--primary-color, #F4A259);
+    background: var(--pawfect-primary, #F4A259);
+    border-color: var(--pawfect-primary, #F4A259);
     color: #ffffff;
     transform: translateY(2px) scale(1.08);
     box-shadow: 0 6px 20px rgba(244, 162, 89, 0.5);
@@ -198,8 +198,8 @@
 }
 
 .pf-hero__scroll-down--circle:hover .pf-hero__scroll-down-icon {
-    background: var(--primary-color, #F4A259);
-    border-color: var(--primary-color, #F4A259);
+    background: var(--pawfect-primary, #F4A259);
+    border-color: var(--pawfect-primary, #F4A259);
     color: #ffffff;
     transform: translateY(2px) scale(1.08);
     box-shadow: 0 8px 25px rgba(244, 162, 89, 0.5);
@@ -227,7 +227,7 @@
 }
 
 .pf-hero__scroll-down--mouse:hover .pf-hero__scroll-down-mouse {
-    border-color: var(--primary-color, #F4A259);
+    border-color: var(--pawfect-primary, #F4A259);
     background: rgba(244, 162, 89, 0.3);
 }
 
@@ -283,7 +283,7 @@
 
 /* CTA Section Specific Styles */
 .pawfect-cta-section {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-dark, #e55a2b) 100%);
+    background: linear-gradient(135deg, var(--pawfect-primary, var(--pf-primary, #F4A259)) 0%, var(--primary-color-dark, #e55a2b) 100%);
     position: relative;
     overflow: hidden;
 }
@@ -342,7 +342,7 @@
 }
 
 .pawfect-btn-primary {
-    background-color: var(--primary-color);
+    background-color: var(--pawfect-primary, var(--pf-primary, #F4A259));
     color: #fff;
 }
 
@@ -354,7 +354,7 @@
 
 .pawfect-btn-white {
     background-color: #fff;
-    color: var(--primary-color);
+    color: var(--pawfect-primary, var(--pf-primary, #F4A259));
 }
 
 .pawfect-btn-white:hover {

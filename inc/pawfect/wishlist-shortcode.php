@@ -64,19 +64,28 @@ function matcha_extra_pawfect_wishlist_shortcode($atts) {
     }
 
     // Get wishlist items for current user
-    // Check if theme function exists (for compatibility)
-    if (function_exists('pawfect_get_user_wishlist')) {
-        $wishlist_items = pawfect_get_user_wishlist($user_id);
+    if ( function_exists( 'pawfect_get_wishlist_items' ) ) {
+        $raw_items      = pawfect_get_wishlist_items( $user_id );
+        $wishlist_items = array();
+        if ( is_array( $raw_items ) ) {
+            foreach ( $raw_items as $entry ) {
+                $pid = is_array( $entry ) ? absint( $entry['product_id'] ?? 0 ) : absint( $entry );
+                if ( $pid > 0 ) {
+                    $wishlist_items[] = array( 'product_id' => $pid );
+                }
+            }
+        }
     } else {
-        // Fallback: try to get from database directly
+        // Fallback: query custom wishlist table safely.
         global $wpdb;
-        $table_name = $wpdb->prefix . 'pawfect_wishlist';
-        
-        // Check if table exists
-        if ($wpdb->get_var("SHOW TABLES LIKE '$table_name'") == $table_name) {
+        $table_name   = $wpdb->prefix . 'pawfect_wishlist';
+        $table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table_name ) ) );
+
+        if ( $table_exists === $table_name ) {
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name derived from $wpdb->prefix.
             $wishlist_items = $wpdb->get_results(
                 $wpdb->prepare(
-                    "SELECT * FROM $table_name WHERE user_id = %d ORDER BY added_date DESC",
+                    "SELECT product_id FROM `{$table_name}` WHERE user_id = %d ORDER BY date_added DESC",
                     $user_id
                 ),
                 ARRAY_A

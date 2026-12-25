@@ -83,9 +83,10 @@ $color_scheme = get_theme_mod('pawfect_main_theme_slider_color_scheme', 'pf-colo
                 $is_pro = apply_filters( 'pawfect_is_pro_active', false );
                 $limited_slides = $is_pro ? $pawfect_slides : array_slice($pawfect_slides, 0, 2);
                 foreach ($limited_slides as $index => $slide):
-                    $image = !empty($slide->image_url) ? esc_url($slide->image_url) : get_template_directory_uri() . '/assets/images/hero-up.webp';
-                    if (empty($image) || strpos($image, 'slide1.webp') !== false || strpos($image, 'slide2.webp') !== false) {
-                        $image = get_template_directory_uri() . '/assets/images/hero-up.webp';
+                    $default_hero_img = get_template_directory_uri() . '/assets/images/placeholder-wide.svg';
+                    $image = !empty($slide->image_url) ? esc_url($slide->image_url) : $default_hero_img;
+                    if (empty($image) || strpos($image, 'slide1.webp') !== false || strpos($image, 'slide2.webp') !== false || strpos($image, 'hero-up.webp') !== false) {
+                        $image = $default_hero_img;
                     }
                     $title = !empty($slide->title) ? wp_kses_post($slide->title) : 'Tailored Luxury for Every Paw';
                     $subtitle = !empty($slide->subtitle) ? wp_kses_post($slide->subtitle) : '';
@@ -138,7 +139,7 @@ $color_scheme = get_theme_mod('pawfect_main_theme_slider_color_scheme', 'pf-colo
             <?php else: ?>
                 <!-- Default Slide 1 -->
                 <div class="swiper-slide pf-hero__slide"
-                    style="background-image: url('<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/hero-up.webp')">
+                    style="background-image: url('<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/placeholder-wide.svg')">
                     <?php if ($overlay_enabled): ?>
                         <div class="pf-hero__overlay"></div>
                     <?php endif; ?>
@@ -162,11 +163,12 @@ $color_scheme = get_theme_mod('pawfect_main_theme_slider_color_scheme', 'pf-colo
                             </div>
                         </div>
                     </div>
+                    </div>
                 </div>
 
                 <!-- Default Slide 2 -->
                 <div class="swiper-slide pf-hero__slide"
-                    style="background-image: url('<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/hero-up.webp')">
+                    style="background-image: url('<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/placeholder-wide.svg')">
                     <?php if ($overlay_enabled): ?>
                         <div class="pf-hero__overlay"></div>
                     <?php endif; ?>
@@ -189,6 +191,7 @@ $color_scheme = get_theme_mod('pawfect_main_theme_slider_color_scheme', 'pf-colo
                                 <a href="#" class="pawfect-btn pawfect-btn-primary"><span><?php echo esc_html__( 'Explore Now', 'pawfect' ); ?></span></a>
                             </div>
                         </div>
+                    </div>
                     </div>
                 </div>
             <?php endif; ?>

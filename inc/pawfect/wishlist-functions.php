@@ -38,8 +38,8 @@ function matcha_create_wishlist_table() {
     dbDelta($sql);
 }
 
-// Create table on init if it doesn't exist (for users who already have the plugin)
-add_action('init', 'matcha_maybe_create_wishlist_table');
+// Create table in admin only if it doesn't exist (never run SHOW TABLES/dbDelta on frontend GET).
+add_action('admin_init', 'matcha_maybe_create_wishlist_table');
 function matcha_maybe_create_wishlist_table() {
     global $wpdb;
     $table_name = $wpdb->prefix . 'pawfect_wishlist';
@@ -50,7 +50,7 @@ function matcha_maybe_create_wishlist_table() {
     }
     
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-    if ($wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $table_name)) !== $table_name) {
+    if ($wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $wpdb->esc_like($table_name))) !== $table_name) {
         matcha_create_wishlist_table();
     }
     
@@ -78,7 +78,7 @@ function matcha_get_wishlist_items($user_id = null) {
     
     // Check if table exists
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-    if ($wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $table_name)) !== $table_name) {
+    if ($wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $wpdb->esc_like($table_name))) !== $table_name) {
         return array();
     }
     
@@ -239,7 +239,7 @@ function matcha_toggle_wishlist_ajax() {
     check_ajax_referer('pawfect_wishlist_nonce', 'nonce');
     
     $product_id = isset($_POST['product_id']) ? absint($_POST['product_id']) : 0;
-    $action = isset($_POST['wishlist_action']) ? sanitize_text_field($_POST['wishlist_action']) : '';
+    $action = isset($_POST['wishlist_action']) ? sanitize_text_field(wp_unslash($_POST['wishlist_action'])) : '';
     
     if (!$product_id) {
         wp_send_json_error(__('Invalid product ID', 'matcha-extra'));

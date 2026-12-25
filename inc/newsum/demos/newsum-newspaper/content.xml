@@ -35,7 +35,7 @@
 	<wp:base_site_url>https://newsum.wpmatcha.com</wp:base_site_url>
 	<wp:base_blog_url>https://newsum.wpmatcha.com</wp:base_blog_url>
 
-		<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[fonepick077@gmail.com]]></wp:author_login><wp:author_email><![CDATA[fonepick077@gmail.com]]></wp:author_email><wp:author_display_name><![CDATA[WPMatcha]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
+		<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[demo@wpmatcha.example]]></wp:author_login><wp:author_email><![CDATA[demo@wpmatcha.example]]></wp:author_email><wp:author_display_name><![CDATA[WPMatcha]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
 
 		<wp:category>
 		<wp:term_id>2</wp:term_id>
@@ -504,14 +504,14 @@
 		<title><![CDATA[Privacy Policy]]></title>
 		<link>https://newsum.wpmatcha.com/?page_id=3</link>
 		<pubDate>Wed, 02 Sep 2026 18:43:54 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
-		<guid isPermaLink="false">http://newsum.wpmatcha.com/?page_id=3</guid>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
+		<guid isPermaLink="false">https://newsum.wpmatcha.com/?page_id=3</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:heading -->
 <h2 class="wp-block-heading">Who we are</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><strong class="privacy-policy-tutorial">Suggested text: </strong>Our website address is: http://newsum.wpmatcha.com.</p>
+<p><strong class="privacy-policy-tutorial">Suggested text: </strong>Our website address is: https://newsum.wpmatcha.com.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Comments</h2>
@@ -604,7 +604,7 @@
 		<title><![CDATA[Brutalist Revival: How Tokyo Architects Are Reimagining Mass Timber High-Rises]]></title>
 		<link>https://newsum.wpmatcha.com/brutalist-revival-how-tokyo-architects-are-reimagining-mass-timber-high-rises/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:26 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/brutalist-revival-how-tokyo-architects-are-reimagining-mass-timber-high-rises/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -658,7 +658,7 @@
 		<title><![CDATA[Brutalist Revival: How Tokyo Architects Are Reimagining Mass Timber High-Rises]]></title>
 		<link>https://newsum.wpmatcha.com/brutalist-revival-how-tokyo-architects-are-reimagining-mass-timber-high-rises/brutalist-revival-how-tokyo-architects-are-reimagining-mass-timber-high-rises-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:27 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/brutalist-revival-how-tokyo-architects-are-reimagining-mass-timber-high-rises.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -691,7 +691,7 @@
 		<title><![CDATA[The Minimalist Desert Pavilions of Atacama: Living on the Edge of the Biosphere]]></title>
 		<link>https://newsum.wpmatcha.com/the-minimalist-desert-pavilions-of-atacama-living-on-the-edge-of-the-biosphere/the-minimalist-desert-pavilions-of-atacama-living-on-the-edge-of-the-biosphere-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:28 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/the-minimalist-desert-pavilions-of-atacama-living-on-the-edge-of-the-biosphere.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -724,7 +724,7 @@
 		<title><![CDATA[Nordic Glass & Basalt: The Monolithic Concert Hall of Reykjavik]]></title>
 		<link>https://newsum.wpmatcha.com/nordic-glass-basalt-the-monolithic-concert-hall-of-reykjavik/nordic-glass-basalt-the-monolithic-concert-hall-of-reykjavik-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:30 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/nordic-glass-basalt-the-monolithic-concert-hall-of-reykjavik.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -757,7 +757,7 @@
 		<title><![CDATA[James Webb Telemetry Reveals Atmospheric Signatures on Exoplanet K2-18b]]></title>
 		<link>https://newsum.wpmatcha.com/james-webb-telemetry-reveals-atmospheric-signatures-on-exoplanet-k2-18b/james-webb-telemetry-reveals-atmospheric-signatures-on-exoplanet-k2-18b-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:31 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/james-webb-telemetry-reveals-atmospheric-signatures-on-exoplanet-k2-18b.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -790,7 +790,7 @@
 		<title><![CDATA[Deep-Sea Submersible Reaches Hadal Trenches: Mapping the Micro-Biome of Mariana]]></title>
 		<link>https://newsum.wpmatcha.com/deep-sea-submersible-reaches-hadal-trenches-mapping-the-micro-biome-of-mariana/deep-sea-submersible-reaches-hadal-trenches-mapping-the-micro-biome-of-mariana-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:33 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/deep-sea-submersible-reaches-hadal-trenches-mapping-the-micro-biome-of-mariana.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -823,7 +823,7 @@
 		<title><![CDATA[Next-Generation Quantum Accelerators Achieve Coherence Benchmark at Room Temperature]]></title>
 		<link>https://newsum.wpmatcha.com/next-generation-quantum-accelerators-achieve-coherence-benchmark-at-room-temperature/next-generation-quantum-accelerators-achieve-coherence-benchmark-at-room-temperature-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:36 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/next-generation-quantum-accelerators-achieve-coherence-benchmark-at-room-temperature.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -856,7 +856,7 @@
 		<title><![CDATA[The Mediterranean Maritime Accord: Redefining Sovereign Shipping Corridors]]></title>
 		<link>https://newsum.wpmatcha.com/the-mediterranean-maritime-accord-redefining-sovereign-shipping-corridors/the-mediterranean-maritime-accord-redefining-sovereign-shipping-corridors-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:38 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/the-mediterranean-maritime-accord-redefining-sovereign-shipping-corridors.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -889,7 +889,7 @@
 		<title><![CDATA[Inside the Alpine Water Summit: Europe Plans 50-Year Glacial Reservoir Infrastructure]]></title>
 		<link>https://newsum.wpmatcha.com/inside-the-alpine-water-summit-europe-plans-50-year-glacial-reservoir-infrastructure/inside-the-alpine-water-summit-europe-plans-50-year-glacial-reservoir-infrastructure-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:40 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/inside-the-alpine-water-summit-europe-plans-50-year-glacial-reservoir-infrastructure.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -922,7 +922,7 @@
 		<title><![CDATA[The Global Supply Chain Pivot: Why Nearshoring Reshaped Industrial Corridors in 2026]]></title>
 		<link>https://newsum.wpmatcha.com/the-global-supply-chain-pivot-why-nearshoring-reshaped-industrial-corridors-in-2026/the-global-supply-chain-pivot-why-nearshoring-reshaped-industrial-corridors-in-2026-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:42 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/the-global-supply-chain-pivot-why-nearshoring-reshaped-industrial-corridors-in-2026.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -955,7 +955,7 @@
 		<title><![CDATA[Venture Inflows Surge into Fusion Prototype Facilities Across North America]]></title>
 		<link>https://newsum.wpmatcha.com/venture-inflows-surge-into-fusion-prototype-facilities-across-north-america/venture-inflows-surge-into-fusion-prototype-facilities-across-north-america-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:43 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/venture-inflows-surge-into-fusion-prototype-facilities-across-north-america.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -988,7 +988,7 @@
 		<title><![CDATA[Venice Biennale 2026: The Master Sculptors Blending Iron, Light, and Spatial Acoustics]]></title>
 		<link>https://newsum.wpmatcha.com/venice-biennale-2026-the-master-sculptors-blending-iron-light-and-spatial-acoustics/venice-biennale-2026-the-master-sculptors-blending-iron-light-and-spatial-acoustics-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:45 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/09/venice-biennale-2026-the-master-sculptors-blending-iron-light-and-spatial-acoustics.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -1021,7 +1021,7 @@
 		<title><![CDATA[The Renaissance of 70mm Celluloid in Modern Independent Cinema]]></title>
 		<link>https://newsum.wpmatcha.com/the-renaissance-of-70mm-celluloid-in-modern-independent-cinema/the-renaissance-of-70mm-celluloid-in-modern-independent-cinema-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:48 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/08/the-renaissance-of-70mm-celluloid-in-modern-independent-cinema.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -1054,7 +1054,7 @@
 		<title><![CDATA[The Sahara Green Belt: Inside Africa’s Historic 8,000km Ecological Barrier]]></title>
 		<link>https://newsum.wpmatcha.com/the-sahara-green-belt-inside-africas-historic-8000km-ecological-barrier/the-sahara-green-belt-inside-africas-historic-8000km-ecological-barrier-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:50 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/08/the-sahara-green-belt-inside-africas-historic-8000km-ecological-barrier.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -1087,7 +1087,7 @@
 		<title><![CDATA[Geothermal Deep-Drilling Unlocks 24/7 Superheated Clean Baseload Power]]></title>
 		<link>https://newsum.wpmatcha.com/geothermal-deep-drilling-unlocks-24-7-superheated-clean-baseload-power/geothermal-deep-drilling-unlocks-24-7-superheated-clean-baseload-power-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:53 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/08/geothermal-deep-drilling-unlocks-24-7-superheated-clean-baseload-power.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -1120,7 +1120,7 @@
 		<title><![CDATA[Nordic Solitude: Winter Light and Modern Craft in the Lofoten Archipelago]]></title>
 		<link>https://newsum.wpmatcha.com/nordic-solitude-winter-light-and-modern-craft-in-the-lofoten-archipelago/nordic-solitude-winter-light-and-modern-craft-in-the-lofoten-archipelago-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:55 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/08/nordic-solitude-winter-light-and-modern-craft-in-the-lofoten-archipelago.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -1153,7 +1153,7 @@
 		<title><![CDATA[High-Altitude Tea Harvesting: The Ancient Terraces of Darjeeling]]></title>
 		<link>https://newsum.wpmatcha.com/high-altitude-tea-harvesting-the-ancient-terraces-of-darjeeling/high-altitude-tea-harvesting-the-ancient-terraces-of-darjeeling-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:50:57 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/08/high-altitude-tea-harvesting-the-ancient-terraces-of-darjeeling.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -1186,7 +1186,7 @@
 		<title><![CDATA[Autonomous Swarm Dynamics: The Next Era of Micro-Robotics in Planetary Exploration]]></title>
 		<link>https://newsum.wpmatcha.com/autonomous-swarm-dynamics-the-next-era-of-micro-robotics-in-planetary-exploration/autonomous-swarm-dynamics-the-next-era-of-micro-robotics-in-planetary-exploration-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:51:01 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/08/autonomous-swarm-dynamics-the-next-era-of-micro-robotics-in-planetary-exploration.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -1219,7 +1219,7 @@
 		<title><![CDATA[The Silicon Foundry Breakthrough: 1nm Gate Architecture Enters Commercial Fab Trials]]></title>
 		<link>https://newsum.wpmatcha.com/the-silicon-foundry-breakthrough-1nm-gate-architecture-enters-commercial-fab-trials/the-silicon-foundry-breakthrough-1nm-gate-architecture-enters-commercial-fab-trials-2/</link>
 		<pubDate>Wed, 02 Sep 2026 19:51:02 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-content/uploads/2026/08/the-silicon-foundry-breakthrough-1nm-gate-architecture-enters-commercial-fab-trials.jpg</guid>
 		<description></description>
 		<content:encoded><![CDATA[]]></content:encoded>
@@ -1252,8 +1252,8 @@
 		<title><![CDATA[Hello world!]]></title>
 		<link>https://newsum.wpmatcha.com/?p=1</link>
 		<pubDate>Wed, 02 Sep 2026 18:43:54 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
-		<guid isPermaLink="false">http://newsum.wpmatcha.com/?p=1</guid>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
+		<guid isPermaLink="false">https://newsum.wpmatcha.com/?p=1</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph -->
 <p>Welcome to WordPress. This is your first post. Edit or delete it, then start writing!</p>
@@ -1312,7 +1312,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<link>https://newsum.wpmatcha.com/navigation/</link>
 		<pubDate>Wed, 02 Sep 2026 18:43:55 +0000</pubDate>
 		<dc:creator><![CDATA[]]></dc:creator>
-		<guid isPermaLink="false">http://newsum.wpmatcha.com/index.php/2026/09/02/navigation/</guid>
+		<guid isPermaLink="false">https://newsum.wpmatcha.com/index.php/2026/09/02/navigation/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:page-list /-->]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -1335,7 +1335,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[The Minimalist Desert Pavilions of Atacama: Living on the Edge of the Biosphere]]></title>
 		<link>https://newsum.wpmatcha.com/the-minimalist-desert-pavilions-of-atacama-living-on-the-edge-of-the-biosphere/</link>
 		<pubDate>Wed, 02 Sep 2026 15:50:28 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/the-minimalist-desert-pavilions-of-atacama-living-on-the-edge-of-the-biosphere/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1388,7 +1388,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Nordic Glass & Basalt: The Monolithic Concert Hall of Reykjavik]]></title>
 		<link>https://newsum.wpmatcha.com/nordic-glass-basalt-the-monolithic-concert-hall-of-reykjavik/</link>
 		<pubDate>Wed, 02 Sep 2026 11:50:30 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/nordic-glass-basalt-the-monolithic-concert-hall-of-reykjavik/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1441,7 +1441,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[James Webb Telemetry Reveals Atmospheric Signatures on Exoplanet K2-18b]]></title>
 		<link>https://newsum.wpmatcha.com/james-webb-telemetry-reveals-atmospheric-signatures-on-exoplanet-k2-18b/</link>
 		<pubDate>Wed, 02 Sep 2026 07:50:31 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/james-webb-telemetry-reveals-atmospheric-signatures-on-exoplanet-k2-18b/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1495,7 +1495,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Deep-Sea Submersible Reaches Hadal Trenches: Mapping the Micro-Biome of Mariana]]></title>
 		<link>https://newsum.wpmatcha.com/deep-sea-submersible-reaches-hadal-trenches-mapping-the-micro-biome-of-mariana/</link>
 		<pubDate>Wed, 02 Sep 2026 03:50:33 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/deep-sea-submersible-reaches-hadal-trenches-mapping-the-micro-biome-of-mariana/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1548,7 +1548,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Next-Generation Quantum Accelerators Achieve Coherence Benchmark at Room Temperature]]></title>
 		<link>https://newsum.wpmatcha.com/next-generation-quantum-accelerators-achieve-coherence-benchmark-at-room-temperature/</link>
 		<pubDate>Tue, 01 Sep 2026 23:50:36 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/next-generation-quantum-accelerators-achieve-coherence-benchmark-at-room-temperature/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1601,7 +1601,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[The Mediterranean Maritime Accord: Redefining Sovereign Shipping Corridors]]></title>
 		<link>https://newsum.wpmatcha.com/the-mediterranean-maritime-accord-redefining-sovereign-shipping-corridors/</link>
 		<pubDate>Tue, 01 Sep 2026 19:50:38 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/the-mediterranean-maritime-accord-redefining-sovereign-shipping-corridors/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1662,7 +1662,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Inside the Alpine Water Summit: Europe Plans 50-Year Glacial Reservoir Infrastructure]]></title>
 		<link>https://newsum.wpmatcha.com/inside-the-alpine-water-summit-europe-plans-50-year-glacial-reservoir-infrastructure/</link>
 		<pubDate>Tue, 01 Sep 2026 15:50:40 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/inside-the-alpine-water-summit-europe-plans-50-year-glacial-reservoir-infrastructure/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1723,7 +1723,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[The Global Supply Chain Pivot: Why Nearshoring Reshaped Industrial Corridors in 2026]]></title>
 		<link>https://newsum.wpmatcha.com/the-global-supply-chain-pivot-why-nearshoring-reshaped-industrial-corridors-in-2026/</link>
 		<pubDate>Tue, 01 Sep 2026 11:50:42 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/the-global-supply-chain-pivot-why-nearshoring-reshaped-industrial-corridors-in-2026/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1785,7 +1785,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Venture Inflows Surge into Fusion Prototype Facilities Across North America]]></title>
 		<link>https://newsum.wpmatcha.com/venture-inflows-surge-into-fusion-prototype-facilities-across-north-america/</link>
 		<pubDate>Tue, 01 Sep 2026 07:50:43 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/venture-inflows-surge-into-fusion-prototype-facilities-across-north-america/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1846,7 +1846,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Venice Biennale 2026: The Master Sculptors Blending Iron, Light, and Spatial Acoustics]]></title>
 		<link>https://newsum.wpmatcha.com/venice-biennale-2026-the-master-sculptors-blending-iron-light-and-spatial-acoustics/</link>
 		<pubDate>Tue, 01 Sep 2026 03:50:45 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/venice-biennale-2026-the-master-sculptors-blending-iron-light-and-spatial-acoustics/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1907,7 +1907,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[The Renaissance of 70mm Celluloid in Modern Independent Cinema]]></title>
 		<link>https://newsum.wpmatcha.com/the-renaissance-of-70mm-celluloid-in-modern-independent-cinema/</link>
 		<pubDate>Mon, 31 Aug 2026 23:50:48 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/the-renaissance-of-70mm-celluloid-in-modern-independent-cinema/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -1968,7 +1968,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[The Sahara Green Belt: Inside Africa’s Historic 8,000km Ecological Barrier]]></title>
 		<link>https://newsum.wpmatcha.com/the-sahara-green-belt-inside-africas-historic-8000km-ecological-barrier/</link>
 		<pubDate>Mon, 31 Aug 2026 19:50:50 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/the-sahara-green-belt-inside-africas-historic-8000km-ecological-barrier/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -2030,7 +2030,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Geothermal Deep-Drilling Unlocks 24/7 Superheated Clean Baseload Power]]></title>
 		<link>https://newsum.wpmatcha.com/geothermal-deep-drilling-unlocks-24-7-superheated-clean-baseload-power/</link>
 		<pubDate>Mon, 31 Aug 2026 15:50:53 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/geothermal-deep-drilling-unlocks-24-7-superheated-clean-baseload-power/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -2091,7 +2091,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Nordic Solitude: Winter Light and Modern Craft in the Lofoten Archipelago]]></title>
 		<link>https://newsum.wpmatcha.com/nordic-solitude-winter-light-and-modern-craft-in-the-lofoten-archipelago/</link>
 		<pubDate>Mon, 31 Aug 2026 11:50:55 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/nordic-solitude-winter-light-and-modern-craft-in-the-lofoten-archipelago/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -2152,7 +2152,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[High-Altitude Tea Harvesting: The Ancient Terraces of Darjeeling]]></title>
 		<link>https://newsum.wpmatcha.com/high-altitude-tea-harvesting-the-ancient-terraces-of-darjeeling/</link>
 		<pubDate>Mon, 31 Aug 2026 07:50:57 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/high-altitude-tea-harvesting-the-ancient-terraces-of-darjeeling/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -2213,7 +2213,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Autonomous Swarm Dynamics: The Next Era of Micro-Robotics in Planetary Exploration]]></title>
 		<link>https://newsum.wpmatcha.com/autonomous-swarm-dynamics-the-next-era-of-micro-robotics-in-planetary-exploration/</link>
 		<pubDate>Mon, 31 Aug 2026 03:51:00 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/autonomous-swarm-dynamics-the-next-era-of-micro-robotics-in-planetary-exploration/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -2275,7 +2275,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[The Silicon Foundry Breakthrough: 1nm Gate Architecture Enters Commercial Fab Trials]]></title>
 		<link>https://newsum.wpmatcha.com/the-silicon-foundry-breakthrough-1nm-gate-architecture-enters-commercial-fab-trials/</link>
 		<pubDate>Sun, 30 Aug 2026 23:51:02 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/the-silicon-foundry-breakthrough-1nm-gate-architecture-enters-commercial-fab-trials/</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:paragraph {"fontSize":"large"} -->
@@ -2336,7 +2336,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		<title><![CDATA[Custom Styles]]></title>
 		<link>https://newsum.wpmatcha.com/wp-global-styles-newsum/</link>
 		<pubDate>Wed, 02 Sep 2026 20:30:47 +0000</pubDate>
-		<dc:creator><![CDATA[fonepick077@gmail.com]]></dc:creator>
+		<dc:creator><![CDATA[demo@wpmatcha.example]]></dc:creator>
 		<guid isPermaLink="false">https://newsum.wpmatcha.com/wp-global-styles-newsum/</guid>
 		<description></description>
 		<content:encoded><![CDATA[{"version": 3, "isGlobalStylesUserThemeJSON": true }]]></content:encoded>

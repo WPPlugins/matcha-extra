@@ -23,10 +23,10 @@ $image_2     = get_theme_mod('pawfect_crafted_image_2', '');
 
 // Use default images if database values are empty
 if (empty($image_1)) {
-    $image_1 = PAWFECT_THEME_URL . '/assets/images/pet-love.webp';
+    $image_1 = ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg';
 }
 if (empty($image_2)) {
-    $image_2 = PAWFECT_THEME_URL . '/assets/images/pet-love2.webp';
+    $image_2 = ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg';
 }
 
 $container   = get_theme_mod('pawfect_crafted_container', 'pawfect-container-narrow');
@@ -90,7 +90,7 @@ $color_scheme = get_theme_mod('pawfect_theme_crafted_color_scheme', 'pf-color-sc
 
                 <!-- Description -->
                 <?php if (!empty($desc)) : ?>
-                    <p class="pf-crafted__desc" <?php echo pawfect_get_aos_attrs('fade-left', 600, 100); ?>>
+                    <p class="pf-crafted__desc" <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-left', 600, 100) : ''; ?>>
                         <?php echo esc_html($desc); ?>
                     </p>
                 <?php endif; ?>
@@ -99,7 +99,7 @@ $color_scheme = get_theme_mod('pawfect_theme_crafted_color_scheme', 'pf-color-sc
                 <?php if ($btn_text && $btn_link): ?>
                     <a href="<?php echo esc_url($btn_link); ?>" target="<?php echo esc_attr($btn_target); ?>"
                        class="pawfect-btn pf-btn pf-btn--primary"
-                       <?php echo pawfect_get_aos_attrs('fade-left', 600, 200); ?>>
+                       <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-left', 600, 200) : ''; ?>>
                         <span><?php echo esc_html($btn_text); ?></span>
                     </a>
                 <?php endif; ?>

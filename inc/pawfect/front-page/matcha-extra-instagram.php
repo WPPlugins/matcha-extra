@@ -6,7 +6,7 @@ if (!defined('ABSPATH'))
 if (!apply_filters('pawfect_is_pro_active', false)) {
     return;
 }
-$mode = get_theme_mod('pawfect_instagram_mode', __( 'api', 'pawfect' ));
+$mode = get_theme_mod( 'pawfect_instagram_mode', 'api' );
 $heading = get_theme_mod('pawfect_instagram_heading_text', '@PAWS');
 $subtext = get_theme_mod('pawfect_instagram_subtext', __( 'FOLLOW US ON INSTAGRAM', 'pawfect' ));
 $container = get_theme_mod('pawfect_instagram_gallery_container_size', 'container');
@@ -19,21 +19,24 @@ $user_id = get_theme_mod('pawfect_instagram_user_id');
 $manual_images_row = get_theme_mod('pawfect_instagram_manual_images');
 
 $manual_images = [];
-if (!empty($manual_images_row)) {
-    $decoded = json_decode($manual_images_row);
-    if (is_array($decoded)) {
+if ( is_string( $manual_images_row ) && ! empty( $manual_images_row ) ) {
+    $decoded = json_decode( $manual_images_row );
+    if ( is_array( $decoded ) ) {
         $manual_images = $decoded;
     }
 }
 
-// Fetch from API
-$media_items = ($mode === 'api' && $access_token && $user_id)
-    ? Helpers::get_instagram_media($user_id, $access_token, 8)
+// Fetch from API (guard class/method if parent theme is switched).
+$media_items = ( $mode === 'api' && $access_token && $user_id && class_exists( 'Helpers' ) && method_exists( 'Helpers', 'get_instagram_media' ) )
+    ? Helpers::get_instagram_media( $user_id, $access_token, 8 )
     : [];
 
+$enabled = get_theme_mod( 'pawfect_instagram_enabled', true );
+
 // Exit early if section is disabled
-if (!$enabled)
+if ( ! $enabled ) {
     return;
+}
 ?>
 
 <!-- Up-Down Staggered Instagram Section -->
@@ -60,7 +63,7 @@ $wrapper_container_class = ($container_setting === 'full-width' || $container_se
                     $stagger_class = ($index % 2 === 0) ? 'pf-instagram__item--up' : 'pf-instagram__item--down';
                     ?>
                     <div class="pf-instagram__item <?php echo esc_attr($stagger_class); ?>">
-                        <a href="<?php echo esc_url($link) ?: '#'; ?>" target="<?php echo esc_attr($open_new_tab); ?>" <?php echo esc_attr( $open_new_tab === '_blank' ? 'rel="noopener noreferrer"' : '' ); ?> class="pf-instagram__link">
+                        <a href="<?php echo esc_url($link) ?: '#'; ?>" target="<?php echo esc_attr($open_new_tab); ?>"<?php echo $open_new_tab === '_blank' ? ' rel="noopener noreferrer"' : ''; ?> class="pf-instagram__link">
                             <img src="<?php echo esc_url($image); ?>" alt="<?php esc_attr_e( 'Instagram Image', 'pawfect' ); ?>" class="pf-instagram__image" />
                             <div class="pf-instagram__overlay">
                                 <div class="pf-instagram__icon-box">

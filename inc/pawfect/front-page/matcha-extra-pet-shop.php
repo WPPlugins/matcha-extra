@@ -102,8 +102,8 @@ $color_scheme = get_theme_mod('pawfect_theme_pet_shop_color_scheme', 'pf-color-s
                 ?>
                 <!-- Enhanced Pet Category Card -->
                 <div class="pf-pet-shop__card pf-pet-shop__card--aos "
-                     <?php echo pawfect_get_aos_attrs('zoom-in-up', 600, 400 + ($index * 100)); ?>>
-                    <a href="<?php echo esc_url($link); ?>" target="<?php echo esc_attr($open_new_tab); ?>" <?php echo esc_attr( $open_new_tab === '_blank' ? 'rel="noopener noreferrer"' : '' ); ?> class="pf-pet-shop__link">
+                     <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('zoom-in-up', 600, 400 + ($index * 100)) : ''; ?>>
+                    <a href="<?php echo esc_url($link); ?>" target="<?php echo esc_attr($open_new_tab); ?>" <?php echo $open_new_tab === '_blank' ? 'rel="noopener noreferrer"' : ''; ?> class="pf-pet-shop__link">
 
                         <!-- Enhanced Pet Image Container -->
                         <div class="pf-pet-shop__img-wrap">

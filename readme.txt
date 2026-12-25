@@ -2,9 +2,9 @@
 Contributors: wpmatcha
 Tags: companion, theme, custom post types, shortcodes, widgets
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,15 @@ Go to Testimonials → Add New in your WordPress admin. Add the testimonial cont
 8. Shortcodes reference page
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed: Default Hero Slider HTML nesting (Slide 2 was trapped inside Slide 1) and replaced missing fallback image references with valid theme placeholder SVGs.
+* Fixed: Duplicate `image_url` array keys in customizer defaults, translated `'api'` internal mode default in Instagram template, always-true Featured Collection check, and Safari date parsing in Promo Timer.
+* Fixed: Added PHP 8+ guards for `PAWFECT_THEME_URL`, `pawfect_get_aos_attrs()`, `Helpers::get_instagram_media()`, and `json_decode()` across front-page templates.
+* Improved: Moved wishlist table check off frontend `init` to `admin_init`, added `$wpdb->esc_like()` and `wp_unslash()` hardening, stripped leading CRLF and re-serialized `customizer.dat` over HTTPS, scrubbed HTTP URLs and demo emails across all demo XMLs, and updated Tested up to WordPress 7.2.
+
+= 1.1.0 =
+* Tweak: Added dynamic global button styling for Detailed Services CTAs and Pawfect v2.0+ compatibility updates.
 
 = 1.0.9 =
 * Feature: Added NewSum theme companion support and starter site demo packages for One Click Demo Import.

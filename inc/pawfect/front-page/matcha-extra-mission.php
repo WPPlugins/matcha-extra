@@ -17,7 +17,7 @@ $container_class = get_theme_mod('pawfect_mission_width', 'pawfect-container'); 
 // Background settings
 $bg_type         = get_theme_mod('pawfect_mission_background_type', 'image');
 $bg_color        = get_theme_mod('pawfect_mission_background_color', '#1a202c');
-$bg_image        = get_theme_mod('pawfect_mission_background_image', get_template_directory_uri() . '/assets/images/shop-now3.webp');
+$bg_image        = get_theme_mod('pawfect_mission_background_image', get_template_directory_uri() . '/assets/images/placeholder-wide.svg');
 $video_url       = get_theme_mod('pawfect_mission_video_url', '');
 
 // If the section is disabled, don't show anything.
@@ -94,7 +94,7 @@ $color_scheme = get_theme_mod('pawfect_theme_mission_color_scheme', 'pf-color-sc
         <!-- Consistent Description -->
         <?php if (!empty($desc)) : ?>
             <p class="pf-mission__desc"
-               <?php echo pawfect_get_aos_attrs('fade-up', 600, 100); ?>>
+               <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-up', 600, 100) : ''; ?>>
                 <?php echo wp_kses_post($desc); ?>
             </p>
         <?php endif; ?>
@@ -103,7 +103,7 @@ $color_scheme = get_theme_mod('pawfect_theme_mission_color_scheme', 'pf-color-sc
         <?php if (!empty($btn_text)) : ?>
             <a href="<?php echo esc_url($btn_url); ?>" target="<?php echo esc_attr($btn_target); ?>"
                class="pawfect-btn pawfect-btn-primary"
-               <?php echo pawfect_get_aos_attrs('fade-up', 600, 200); ?>>
+               <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-up', 600, 200) : ''; ?>>
                 <span><?php echo esc_html($btn_text); ?></span>
                 <svg class="pf-mission__btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>

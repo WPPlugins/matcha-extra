@@ -17,13 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Get service settings from the Customizer
 $pawfect_service_enabled = (bool) get_theme_mod('pawfect_service_area_enabled', true);
 if (!$pawfect_service_enabled) {
+    if (is_customize_preview()) {
+        // Keep a hidden DOM anchor so toggling back ON restores the section live.
+        echo '<section class="pf-why-choose pf-why-choose--preview-hidden" hidden aria-hidden="true"></section>';
+    }
     return;
 }
 
-// Add customizer edit shortcut for service content
-if (is_customize_preview()) {
-    echo '<div data-customize-partial-id="pawfect_service_content" data-customize-partial-type="widget" data-customize-partial-placement-context="frontpage">';
-}
 $pawfect_service_content = get_theme_mod('pawfect_service_content');
 $pawfect_service_subtitle = get_theme_mod('pawfect_service_area_subtitle', __('Why Choose Us', 'pawfect'));
 $pawfect_service_title = get_theme_mod('pawfect_service_area_title', __('Why Choose Pawfect?', 'pawfect'));
@@ -171,7 +171,7 @@ if ($pawfect_service_enabled && !empty($pawfect_service_content)):
 
                     <!-- Premium Feature Card -->
                     <div class="pf-why-choose__card"
-                         <?php echo pawfect_get_aos_attrs('fade-up', 600, 400 + ($index * 150)); ?>>
+                         <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-up', 600, 400 + ($index * 150)) : ''; ?>>
 
                         <!-- Subtle Accent Line -->
                         <div class="pf-why-choose__card-top-line"></div>
@@ -179,6 +179,7 @@ if ($pawfect_service_enabled && !empty($pawfect_service_content)):
                         <!-- Content Container -->
                         <div class="pf-why-choose__card-inner">
                             
+                            <?php if ($choice !== 'customizer_repeater_none'): ?>
                             <!-- Icon Container -->
                             <div class="pf-why-choose__icon-wrap">
                                 <div class="pf-why-choose__icon-box">
@@ -186,8 +187,13 @@ if ($pawfect_service_enabled && !empty($pawfect_service_content)):
                                         <img src="<?php echo esc_url( $image_url ); ?>"
                                              alt="<?php echo esc_attr( $title ); ?>"
                                              class="pf-why-choose__icon-img">
-                                    <?php elseif ($choice === 'customizer_repeater_icon' && !empty($icon)): ?>
-                                        <i class="<?php echo esc_attr($icon); ?>"></i>
+                                    <?php elseif ($choice === 'customizer_repeater_icon' && !empty($icon)):
+                                        // Normalize bare FontAwesome names (e.g. "fa-truck") saved by older versions.
+                                        $icon_class = preg_match('/^(fa|fas|far|fab|fal|fad|fa-solid|fa-regular|fa-brands|ph)\s+/', $icon)
+                                            ? $icon
+                                            : (strpos($icon, 'fa-') === 0 ? 'fas ' . $icon : $icon);
+                                        ?>
+                                        <i class="<?php echo esc_attr($icon_class); ?>"></i>
                                     <?php elseif ($choice === 'customizer_repeater_svg' && !empty($svg_code)): ?>
                                         <div>
                                             <?php echo pawfect_sanitize_svg($svg_code); ?>
@@ -200,6 +206,7 @@ if ($pawfect_service_enabled && !empty($pawfect_service_content)):
                                     <?php endif; ?>
                                 </div>
                             </div>
+                            <?php endif; ?>
 
                             <!-- Text Content -->
                             <div class="pf-why-choose__content">
@@ -240,10 +247,3 @@ if ($pawfect_service_enabled && !empty($pawfect_service_content)):
         </div>
     </section>
 <?php endif; ?>
-
-<?php
-// Close customizer edit shortcut
-if (is_customize_preview()) {
-    echo '</div>';
-}
-?>

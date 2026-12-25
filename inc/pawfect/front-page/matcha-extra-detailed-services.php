@@ -37,13 +37,13 @@ if ( $column_layout === 'col-md-6' ) {
     $grid_cols_class = 'pf-detailed-services__grid--cols-4';
 }
 
-// Decode items
+// Decode items — decode raw JSON first so wp_unslash() does not strip \n escapes into "n"
 $service_items = array();
 if ( ! empty( $services_content ) ) {
     if ( is_string( $services_content ) ) {
-        $decoded = json_decode( wp_unslash( $services_content ), true );
+        $decoded = json_decode( $services_content, true );
         if ( ! is_array( $decoded ) || empty( $decoded ) ) {
-            $decoded = json_decode( $services_content, true );
+            $decoded = json_decode( wp_unslash( $services_content ), true );
         }
         $service_items = is_array( $decoded ) ? $decoded : array();
     } elseif ( is_array( $services_content ) ) {
@@ -148,23 +148,50 @@ if ( is_customize_preview() ) {
                 // Clean up badge tag (e.g. fix raw U2605 unicode string to star icon)
                 $badge_tag = str_ireplace( array( 'U2605', '\u2605' ), '★', $badge_tag );
 
-                // Parse checklist items with robust newline and bullet support
-                $features_raw_clean = html_entity_decode( wp_unslash( $features_raw ) );
-                $features = array_filter( array_map( 'trim', preg_split( '/<br\s*\/?>|\r\n|\r|\n|\\\\n|•/', $features_raw_clean ) ) );
+                // Collect structured multi-tier rates from the "+ Add Rate" UI first (backward compatible).
+                $rate_rows = array();
+                if ( ! empty( $item['rates'] ) ) {
+                    $decoded_rates = is_string( $item['rates'] ) ? json_decode( $item['rates'], true ) : $item['rates'];
+                    if ( ! is_array( $decoded_rates ) && is_string( $item['rates'] ) ) {
+                        $decoded_rates = json_decode( wp_unslash( $item['rates'] ), true );
+                    }
+                    if ( is_array( $decoded_rates ) ) {
+                        foreach ( $decoded_rates as $r ) {
+                            $r_label = isset( $r['label'] ) ? trim( (string) $r['label'] ) : '';
+                            $r_price = isset( $r['price'] ) ? trim( (string) $r['price'] ) : '';
+                            if ( $r_label !== '' || $r_price !== '' ) {
+                                $rate_rows[] = array(
+                                    'label' => $r_label,
+                                    'price' => $r_price,
+                                );
+                            }
+                        }
+                    }
+                }
+
+                // Parse checklist items & legacy inline "30 mins = $25" / "Half day | $45" rate lines.
+                $features_raw_clean = html_entity_decode( (string) $features_raw, ENT_QUOTES, 'UTF-8' );
+                $lines = array_filter( array_map( 'trim', preg_split( '/<br\s*\/?>|\r\n|\r|\n|\\\\n|•/u', $features_raw_clean ) ) );
+                $features = array();
+                foreach ( $lines as $line ) {
+                    $clean_line = ltrim( $line, "-•* \t" );
+                    if ( preg_match( '/^(.+?)\s*(?:=|\|)\s*(.+)$/', $clean_line, $rm ) ) {
+                        $rate_rows[] = array(
+                            'label' => trim( $rm[1] ),
+                            'price' => trim( $rm[2] ),
+                        );
+                    } else {
+                        $features[] = $line;
+                    }
+                }
                 ?>
 
                 <div class="pf-service-card <?php echo $is_featured ? 'pf-service-card--featured' : ''; ?>"
-                     <?php if ( function_exists( 'pawfect_get_aos_attrs' ) ) { echo pawfect_get_aos_attrs( 'fade-up', 600, 300 + ( $index * 120 ) ); } ?>>
-                    
-                    <?php if ( $is_featured && ! empty( $badge_tag ) ) : ?>
-                        <div class="pf-service-card__badge-pill">
-                            <span><?php echo esc_html( $badge_tag ); ?></span>
-                        </div>
-                    <?php endif; ?>
+                     <?php if ( function_exists( 'pawfect_get_aos_attrs' ) ) { echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs( 'fade-up', 600, 300 + ( $index * 120 ) ) : ''; } ?>>
 
                     <div class="pf-service-card__inner">
 
-                        <!-- Top Icon or Image Area -->
+                        <!-- Top Icon & Eyebrow Tag Row -->
                         <div class="pf-service-card__top">
                             <div class="pf-service-card__icon-box <?php echo $is_featured ? 'pf-service-card__icon-box--featured' : ''; ?>">
                                 <?php if ( ( $choice === 'customizer_repeater_image' || ( empty( $icon ) && empty( $svg_code ) ) ) && ! empty( $image_url ) ) : ?>
@@ -182,45 +209,59 @@ if ( is_customize_preview() ) {
                                 <?php endif; ?>
                             </div>
 
-                            <?php if ( ! $is_featured && ! empty( $badge_tag ) ) : ?>
-                                <span class="pf-service-card__tag"><?php echo esc_html( $badge_tag ); ?></span>
+                            <?php if ( ! empty( $badge_tag ) ) : ?>
+                                <span class="pf-service-card__tag <?php echo $is_featured ? 'pf-service-card__tag--featured' : ''; ?>"><?php echo esc_html( trim( str_replace( '★', '', $badge_tag ) ) ); ?></span>
                             <?php endif; ?>
                         </div>
 
-                        <!-- Service Title & Duration -->
-                        <div class="pf-service-card__heading">
-                            <?php if ( $title ) : ?>
+                        <!-- Service Title -->
+                        <?php if ( $title ) : ?>
+                            <div class="pf-service-card__heading">
                                 <h3 class="pf-service-card__title"><?php echo esc_html( $title ); ?></h3>
-                            <?php endif; ?>
+                            </div>
+                        <?php endif; ?>
 
-                            <?php if ( $duration ) : ?>
-                                <div class="pf-service-card__duration">
-                                    <svg class="pf-service-card__clock-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="15" height="15">
-                                        <circle cx="12" cy="12" r="9" stroke-width="2"/>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v5l3 2"/>
-                                    </svg>
-                                    <span><?php echo esc_html( $duration ); ?></span>
-                                </div>
-                            <?php endif; ?>
-                        </div>
+                        <!-- Price & Duration Row (clear fields above to show only multi-tier rates) -->
+                        <?php if ( $price || $duration ) : ?>
+                            <div class="pf-service-card__meta">
+                                <?php if ( $price ) : ?>
+                                    <span class="pf-service-card__price"><?php echo esc_html( $price ); ?></span>
+                                <?php endif; ?>
 
-                        <!-- Price Tag -->
-                        <?php if ( $price ) : ?>
-                            <div class="pf-service-card__price-wrap">
-                                <span class="pf-service-card__price"><?php echo esc_html( $price ); ?></span>
+                                <?php if ( $duration ) : ?>
+                                    <div class="pf-service-card__duration">
+                                        <svg class="pf-service-card__clock-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                                            <circle cx="12" cy="12" r="9" stroke-width="1.75"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 7v5l3 2"/>
+                                        </svg>
+                                        <span><?php echo esc_html( $duration ); ?></span>
+                                    </div>
+                                <?php endif; ?>
                             </div>
                         <?php endif; ?>
 
                         <div class="pf-service-card__divider"></div>
+
+                        <!-- Multi-Tier Rate Rows (e.g. "30 mins = $25") -->
+                        <?php if ( ! empty( $rate_rows ) ) : ?>
+                            <ul class="pf-service-card__rates">
+                                <?php foreach ( $rate_rows as $rate ) : ?>
+                                    <li class="pf-service-card__rate-row">
+                                        <span class="pf-service-card__rate-label"><?php echo esc_html( $rate['label'] ); ?></span>
+                                        <span class="pf-service-card__rate-price"><?php echo esc_html( $rate['price'] ); ?></span>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
 
                         <!-- Feature Checklist -->
                         <?php if ( ! empty( $features ) ) : ?>
                             <ul class="pf-service-card__checklist">
                                 <?php foreach ( $features as $feature ) : ?>
                                     <li class="pf-service-card__feature-item">
-                                        <span class="pf-service-card__check-circle">
-                                            <svg class="pf-service-card__check-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                        <span class="pf-service-card__check" aria-hidden="true">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                                             </svg>
                                         </span>
                                         <span class="pf-service-card__feature-text"><?php echo esc_html( $feature ); ?></span>
@@ -229,10 +270,10 @@ if ( is_customize_preview() ) {
                             </ul>
                         <?php endif; ?>
 
-                        <!-- Booking Action Button -->
+                        <!-- Booking Action Button (uses theme dynamic button classes) -->
                         <?php if ( $button_text ) : ?>
                             <div class="pf-service-card__footer">
-                                <a href="<?php echo esc_url( $link ); ?>" class="pf-service-card__btn <?php echo $is_featured ? 'pf-service-card__btn--featured' : ''; ?>">
+                                <a href="<?php echo esc_url( $link ); ?>" class="pawfect-btn <?php echo $is_featured ? 'pawfect-btn-primary' : 'pawfect-btn-secondary'; ?> pf-service-card__btn">
                                     <span><?php echo esc_html( $button_text ); ?></span>
                                 </a>
                             </div>

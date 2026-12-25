@@ -34,7 +34,7 @@ Pawfect_Demo_Importer::init();
 // Frontpage Sections.
 if (!function_exists('matcha_extra_frontpage_sections')) :
     function matcha_extra_frontpage_sections() {
-        if ( 'studio-care' === get_theme_mod( 'pawfect_frontpage_layout', 'default' ) && apply_filters( 'pawfect_is_pro_active', false ) ) {
+        if ( ( function_exists( 'pawfect_is_studio_active' ) && pawfect_is_studio_active() ) || ( 'studio-care' === get_theme_mod( 'pawfect_frontpage_layout', 'default' ) && apply_filters( 'pawfect_is_pro_active', false ) ) ) {
             return;
         }
         // Different Themes.
@@ -150,8 +150,8 @@ if (!function_exists('matcha_extra_enqueue_assets')) {
             // Note: Swiper CSS/JS should be handled by the theme
             // The theme should enqueue Swiper if it's needed for the slider functionality
 
-            // Enqueue companion styles
-            wp_enqueue_style('matcha-extra-style', MATCHA_EXTRA_PLUGIN_URL . 'inc/pawfect/css/companion-style.css', array(), MATCHA_EXTRA_VERSION);
+            // Enqueue companion styles after theme base style so theme rules win the cascade.
+            wp_enqueue_style( 'matcha-extra-style', MATCHA_EXTRA_PLUGIN_URL . 'inc/pawfect/css/companion-style.css', array( 'pawfect-style' ), MATCHA_EXTRA_VERSION );
         }
     }
 }

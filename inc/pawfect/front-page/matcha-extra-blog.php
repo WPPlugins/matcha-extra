@@ -12,22 +12,26 @@ if (! $enabled) {
 
 $container_class = get_theme_mod('pawfect_blog_width', 'pawfect-container');
 $column_class = get_theme_mod('pawfect_blog_column_layout', 'col-md-4');
-// Get responsive blog count - handle both old and new formats
+// Get responsive blog count - handle both old and new formats.
+// Query the max across breakpoints so tablet/mobile counts can show more posts than desktop via CSS.
 $blog_count_setting = get_theme_mod('pawfect_blog_count');
+$desktop_count = 6;
+$tablet_count  = 4;
+$mobile_count  = 3;
 
 if (is_array($blog_count_setting) && isset($blog_count_setting['slider'])) {
     // Old format compatibility
-    $post_count = $blog_count_setting['slider'];
+    $desktop_count = $tablet_count = $mobile_count = max(1, (int) $blog_count_setting['slider']);
 } else {
     // New responsive format
     $blog_count_values = is_string($blog_count_setting) ? json_decode($blog_count_setting, true) : $blog_count_setting;
     if (is_array($blog_count_values)) {
-        // Use desktop value as default for server-side rendering
-        $post_count = isset($blog_count_values['desktop']) ? $blog_count_values['desktop'] : 6;
-    } else {
-        $post_count = 6; // Default fallback
+        $desktop_count = isset($blog_count_values['desktop']) ? max(1, (int) $blog_count_values['desktop']) : 6;
+        $tablet_count  = isset($blog_count_values['tablet']) ? max(1, (int) $blog_count_values['tablet']) : $desktop_count;
+        $mobile_count  = isset($blog_count_values['mobile']) ? max(1, (int) $blog_count_values['mobile']) : $tablet_count;
     }
 }
+$post_count = max($desktop_count, $tablet_count, $mobile_count);
 $blog_category = get_theme_mod('pawfect_theme_blog_category');
 $blog_title = get_theme_mod('pawfect_blog_area_title', __( 'From Our Blog', 'pawfect' ));
 $blog_desc = get_theme_mod('pawfect_blog_area_des', __( 'Tips, stories & ideas for every dog lover', 'pawfect' ));
@@ -111,11 +115,11 @@ $color_scheme = get_theme_mod('pawfect_theme_blog_section_color_scheme', 'pf-col
                     <?php if ($card_style === 'modern'): ?>
                         <!-- Modern Blog Card -->
                         <article class="pf-blog-card <?php echo ($i == 0 ? 'pf-blog-card--featured' : ''); ?>"
-                                 <?php echo pawfect_get_aos_attrs('fade-up', 600, 400 + ($i * 100)); ?>>
+                                 <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-up', 600, 400 + ($i * 100)) : ''; ?>>
                     <?php elseif ($card_style === 'classic'): ?>
                         <!-- Classic Blog Card -->
                         <article class="pf-blog-post"
-                                 <?php echo pawfect_get_aos_attrs('fade-up', 600, 400 + ($i * 150)); ?>>
+                                 <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-up', 600, 400 + ($i * 150)) : ''; ?>>
                     <?php endif; ?>
 
                         <?php if ($card_style === 'modern'): ?>
@@ -132,10 +136,10 @@ $color_scheme = get_theme_mod('pawfect_theme_blog_section_color_scheme', 'pf-col
                                     <?php else : ?>
                                         <?php 
                                         $fallback_images = [
-                                            PAWFECT_THEME_URL . '/assets/images/pet-love.webp',
-                                            PAWFECT_THEME_URL . '/assets/images/pet-love2.webp',
-                                            PAWFECT_THEME_URL . '/assets/images/hero.webp',
-                                            PAWFECT_THEME_URL . '/assets/images/featured-heighlight/collage1.webp',
+                                            ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
+                                            ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
+                                            ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-wide.svg',
+                                            ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
                                         ];
                                         $fallback_img = $fallback_images[get_the_ID() % count($fallback_images)];
                                         ?>
@@ -212,10 +216,10 @@ $color_scheme = get_theme_mod('pawfect_theme_blog_section_color_scheme', 'pf-col
                                         <?php else: ?>
                                             <?php 
                                             $fallback_images = [
-                                                PAWFECT_THEME_URL . '/assets/images/pet-love.webp',
-                                                PAWFECT_THEME_URL . '/assets/images/pet-love2.webp',
-                                                PAWFECT_THEME_URL . '/assets/images/hero.webp',
-                                                PAWFECT_THEME_URL . '/assets/images/featured-heighlight/collage1.webp',
+                                                ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
+                                                ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
+                                                ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-wide.svg',
+                                                ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
                                             ];
                                             $fallback_img = $fallback_images[get_the_ID() % count($fallback_images)];
                                             ?>

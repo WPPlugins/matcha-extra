@@ -29,7 +29,7 @@ if (!empty($img_raw)) {
         $img = $img_raw;
     }
 } else {
-    $img = get_template_directory_uri() . '/assets/images/banner-discount.webp';
+    $img = get_template_directory_uri() . '/assets/images/placeholder-wide.svg';
 }
 
 $marquee_enabled = get_theme_mod('pawfect_promo_banner_marquee_enable', true);

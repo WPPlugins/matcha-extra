@@ -59,7 +59,7 @@ if (is_string($press_raw) && !empty($press_raw)) {
 
                     if ($image || $text): ?>
                         <div class="pf-press__item <?php echo empty($image) ? 'pf-press__item--text-only' : ''; ?>"
-                            <?php echo pawfect_get_aos_attrs('fade-up', 600, 100 + ($index * 100)); ?>>
+                            <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-up', 600, 100 + ($index * 100)) : ''; ?>>
                             <?php if ($link): ?>
                                 <a href="<?php echo esc_url( $link ); ?>" target="<?php echo esc_attr($open_new_tab); ?>" <?php echo $open_new_tab === '_blank' ? 'rel="noopener noreferrer"' : ''; ?> class="pf-press__link">
                                     <?php if ($image): ?>

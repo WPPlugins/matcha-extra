@@ -27,6 +27,10 @@ class Pawfect_Demo_Importer {
         add_action( 'pt-ocdi/after_import', array( __CLASS__, 'after_import_setup' ) );
         add_action( 'ocdi/after_import', array( __CLASS__, 'after_import_setup' ) );
 
+        // Reset managed sidebars before importing widgets so re-imports never stack duplicates.
+        add_action( 'pt-ocdi/before_widgets_import', array( __CLASS__, 'reset_sidebars_before_import' ) );
+        add_action( 'ocdi/before_widgets_import', array( __CLASS__, 'reset_sidebars_before_import' ) );
+
         // Disable OCDI branding.
         add_filter( 'pt-ocdi/disable_pt_branding', '__return_true' );
 
@@ -176,11 +180,64 @@ class Pawfect_Demo_Importer {
     }
 
     /**
+     * Clear Pawfect demo sidebars before OCDI imports widgets.wie so
+     * existing default widgets (or prior imports) are never duplicated.
+     *
+     * @param array $selected_import Selected OCDI import config.
+     */
+    public static function reset_sidebars_before_import( $selected_import ) {
+        $import_name = is_array( $selected_import ) && isset( $selected_import['import_file_name'] ) ? $selected_import['import_file_name'] : '';
+        if ( ! empty( $import_name ) && false === stripos( $import_name, 'Pawfect Default' ) ) {
+            return;
+        }
+
+        $sidebars = get_option( 'sidebars_widgets', array() );
+        if ( ! is_array( $sidebars ) ) {
+            return;
+        }
+
+        $managed_sidebars = array(
+            'sidebar-1',
+            'shop-sidebar',
+            'footer-feature-1',
+            'footer-feature-2',
+            'footer-feature-3',
+            'footer-feature-4',
+            'footer-widget-1',
+            'footer-widget-2',
+            'footer-widget-3',
+            'footer-widget-4',
+            'footer-links-1',
+            'footer-links-2',
+            'footer-links-3',
+            'footer-links-4',
+        );
+
+        $changed = false;
+        foreach ( $managed_sidebars as $sidebar_id ) {
+            if ( ! empty( $sidebars[ $sidebar_id ] ) ) {
+                $sidebars[ $sidebar_id ] = array();
+                $changed = true;
+            }
+        }
+
+        if ( $changed ) {
+            update_option( 'sidebars_widgets', $sidebars );
+        }
+    }
+
+    /**
      * Run setup tasks after demo import completes.
      *
      * @param array $selected_import The selected import data.
      */
     public static function after_import_setup( $selected_import ) {
+        $import_name = is_array( $selected_import ) && isset( $selected_import['import_file_name'] ) ? $selected_import['import_file_name'] : '';
+        // Do not overwrite Pro demo imports with Free demo content/CDN URLs.
+        if ( ! empty( $import_name ) && false === stripos( $import_name, 'Pawfect Default' ) ) {
+            return;
+        }
+
         // 1. Assign Primary Menu.
         $primary_menu = get_term_by( 'name', 'Menu 1', 'nav_menu' );
         if ( ! $primary_menu ) {
@@ -205,9 +262,9 @@ class Pawfect_Demo_Importer {
             ) );
         }
 
-        // 2. Set Homepage and Blog page.
-        $front_page = get_page_by_title( 'Home' );
-        $blog_page  = get_page_by_title( 'Blog' );
+        // 2. Set Homepage and Blog page (avoid deprecated get_page_by_title()).
+        $front_page = self::get_page_by_title_compat( 'Home' );
+        $blog_page  = self::get_page_by_title_compat( 'Blog' );
 
         if ( $front_page && $blog_page ) {
             update_option( 'show_on_front', 'page' );
@@ -234,7 +291,8 @@ class Pawfect_Demo_Importer {
         set_theme_mod( 'pawfect_portfolio_content', $port_json );
         
         $why_json = '[{"title":"Premium Quality","subtitle":"Guaranteed","text":"We source only the best materials for your pets.","image_url":"' . esc_url( $demo_img_base . '/hero-up.webp' ) . '","icon_value":"fa-star","id":"customizer_repeater_why_001"},{"title":"Fast Shipping","subtitle":"Worldwide","text":"Get your products delivered quickly and safely.","image_url":"' . esc_url( $demo_img_base . '/hero-up.webp' ) . '","icon_value":"fa-truck","id":"customizer_repeater_why_002"},{"title":"Trusted by Thousands","subtitle":"Happy Pets","text":"Thousands of happy pet parents trust our products.","image_url":"' . esc_url( $demo_img_base . '/hero-up.webp' ) . '","icon_value":"fa-shield","id":"customizer_repeater_why_003"}]';
-        set_theme_mod( 'pawfect_why_choose_content', $why_json );
+        // Note: Theme reads pawfect_service_content for Why Choose section.
+        set_theme_mod( 'pawfect_service_content', $why_json );
 
         // Section Static Images
         set_theme_mod( 'pawfect_crafted_image_1', esc_url( $demo_img_base . '/pet-love.webp' ) );
@@ -245,19 +303,19 @@ class Pawfect_Demo_Importer {
         
         // Ensure WooCommerce shop pages are correctly set if WooCommerce is active
         if ( class_exists( 'WooCommerce' ) ) {
-            $shop_page = get_page_by_title( 'Shop' );
+            $shop_page = self::get_page_by_title_compat( 'Shop' );
             if ( $shop_page ) {
                 update_option( 'woocommerce_shop_page_id', $shop_page->ID );
             }
-            $cart_page = get_page_by_title( 'Cart' );
+            $cart_page = self::get_page_by_title_compat( 'Cart' );
             if ( $cart_page ) {
                 update_option( 'woocommerce_cart_page_id', $cart_page->ID );
             }
-            $checkout_page = get_page_by_title( 'Checkout' );
+            $checkout_page = self::get_page_by_title_compat( 'Checkout' );
             if ( $checkout_page ) {
                 update_option( 'woocommerce_checkout_page_id', $checkout_page->ID );
             }
-            $myaccount_page = get_page_by_title( 'My account' );
+            $myaccount_page = self::get_page_by_title_compat( 'My account' );
             if ( $myaccount_page ) {
                 update_option( 'woocommerce_myaccount_page_id', $myaccount_page->ID );
             }
@@ -267,5 +325,28 @@ class Pawfect_Demo_Importer {
         delete_transient( 'pawfect_customizer_cache' );
         wp_cache_delete( 'pawfect_dynamic_css', 'pawfect' );
         wp_cache_delete( 'theme_mods_' . get_option( 'stylesheet' ), 'options' );
+    }
+
+    /**
+     * Replacement for deprecated get_page_by_title() (WP 6.2+).
+     *
+     * @param string $title Page title.
+     * @return WP_Post|null
+     */
+    private static function get_page_by_title_compat( $title ) {
+        $query = new WP_Query(
+            array(
+                'post_type'              => 'page',
+                'title'                  => $title,
+                'post_status'            => 'publish',
+                'posts_per_page'         => 1,
+                'no_found_rows'          => true,
+                'ignore_sticky_posts'    => true,
+                'update_post_term_cache' => false,
+                'update_post_meta_cache' => false,
+            )
+        );
+
+        return ! empty( $query->posts[0] ) ? $query->posts[0] : null;
     }
 }

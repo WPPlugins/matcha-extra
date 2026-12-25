@@ -30,12 +30,12 @@ $collage_items = json_decode($collage);
 if (empty($collage_items) || !is_array($collage_items)) {
     $collage_items = array(
         (object) array(
-            'image_url' => PAWFECT_THEME_URL . '/assets/images/featured-heighlight/collage1.webp',
+            'image_url' => ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
             'title' => __( 'Premium Quality', 'pawfect' ),
             'text' => __( 'Crafted with love', 'pawfect' ),
         ),
         (object) array(
-            'image_url' => PAWFECT_THEME_URL . '/assets/images/featured-heighlight/collage2.webp',
+            'image_url' => ( defined( 'PAWFECT_THEME_URL' ) ? PAWFECT_THEME_URL : get_template_directory_uri() ) . '/assets/images/placeholder-square.svg',
             'title' => __( 'Pet Comfort', 'pawfect' ),
             'text' => __( 'For your furry friends', 'pawfect' ),
         ),
@@ -187,7 +187,7 @@ $color_scheme = get_theme_mod('pawfect_theme_feature_highlight_color_scheme', 'p
             <!-- Enhanced Image Collage -->
             <div
                 class="pf-feature__collage"
-                <?php echo pawfect_get_aos_attrs('fade-right', 800, 200); ?>>
+                <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-right', 800, 200) : ''; ?>>
 
                 <!-- Minimal Decorative Element -->
                 <div class="pf-feature__collage-bg">
@@ -256,7 +256,7 @@ $color_scheme = get_theme_mod('pawfect_theme_feature_highlight_color_scheme', 'p
                             ?>
                             <div class="pf-feature__image-wrap pawfect-group"
                                 style="<?php echo esc_attr($style); ?>"
-                                <?php echo pawfect_get_aos_attrs('zoom-in', 600, 400 + ($index * 150)); ?>>
+                                <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('zoom-in', 600, 400 + ($index * 150)) : ''; ?>>
                                 <div class="pf-feature__image-inner">
                                     <img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $alt ); ?>"
                                         class="<?php echo esc_attr($classes); ?> pf-feature__image" />
@@ -310,7 +310,7 @@ $color_scheme = get_theme_mod('pawfect_theme_feature_highlight_color_scheme', 'p
                 <!-- Description -->
                 <?php if ($desc): ?>
                     <div class="pawfect-feature-highlight-desc pawfect-text-base pawfect-leading-relaxed pawfect-mb-8 pawfect-max-w-2xl <?php echo esc_attr( $title ? 'pawfect-mx-auto lg:pawfect-mx-0' : 'pawfect-mx-auto' ); ?>"
-                        <?php echo pawfect_get_aos_attrs('fade-left', 600, 100); ?>>
+                        <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-left', 600, 100) : ''; ?>>
                         <?php echo wp_kses_post($desc); ?>
                     </div>
                 <?php endif; ?>
@@ -318,7 +318,7 @@ $color_scheme = get_theme_mod('pawfect_theme_feature_highlight_color_scheme', 'p
                 <!-- Call to Action -->
                 <div
                     class="pawfect-flex pawfect-flex-col sm:pawfect-flex-row pawfect-gap-4 <?php echo esc_attr( $title ? 'pawfect-justify-center lg:pawfect-justify-start' : 'pawfect-justify-center' ); ?>"
-                    <?php echo pawfect_get_aos_attrs('fade-left', 600, 200); ?>>
+                    <?php echo function_exists( 'pawfect_get_aos_attrs' ) ? pawfect_get_aos_attrs('fade-left', 600, 200) : ''; ?>>
 
                     <?php if ($btn_text && $btn_link): ?>
                         <a href="<?php echo esc_url($btn_link); ?>" target="<?php echo esc_attr($btn_target); ?>" class="pawfect-btn pawfect-btn-primary">
